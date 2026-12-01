@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/task-status-changed.schema.json",
+  "title": "task.status_changed Payload",
+  "description": "Emitted on every server-enforced transition in the Task State Machine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["from_status", "to_status"],
+  "properties": {
+    "from_status": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "Planned",
+        "Ready",
+        "Assigned",
+        "InProgress",
+        "Verification",
+        "Rework",
+        "Blocked"
+      ]
+    },
+    "to_status": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TaskStatus"
+    },
+    "task_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "decision_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+      }
+    }
+  },
+  "oneOf": [
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": null }, "to_status": { "const": "Planned" } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "Planned" }, "to_status": { "const": "Ready" } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "Ready" }, "to_status": { "const": "Assigned" } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "Assigned" }, "to_status": { "const": "InProgress" } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "InProgress" }, "to_status": { "enum": ["Verification", "Blocked", "Ready"] } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "Verification" }, "to_status": { "enum": ["Verified", "Rework"] } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "Rework" }, "to_status": { "const": "Ready" } } },
+    { "required": ["from_status", "to_status"], "properties": { "from_status": { "const": "Blocked" }, "to_status": { "const": "Ready" } } }
+  ],
+  "if": {
+    "properties": {
+      "to_status": { "const": "Verified" }
+    },
+    "required": ["to_status"]
+  },
+  "then": {
+    "required": ["evidence_refs"],
+    "properties": {
+      "evidence_refs": { "minItems": 1 }
+    }
+  }
+}

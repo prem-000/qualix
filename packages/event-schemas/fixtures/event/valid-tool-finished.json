@@ -1,0 +1,19 @@
+{
+  "id": "evt_007",
+  "project_id": "proj-qag",
+  "sequence": 7,
+  "type": "tool.finished",
+  "occurred_at": "2026-11-28T10:06:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "tool", "name": "tool-registry" },
+  "payload": {
+    "tool_name": "test.vitest",
+    "call_id": "call-001",
+    "status": "success",
+    "duration_ms": 1200,
+    "exit_code": 0,
+    "evidence_ref": "artifact:run-001"
+  },
+  "schema_version": 1
+}

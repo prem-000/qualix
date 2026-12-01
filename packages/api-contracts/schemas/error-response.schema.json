@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/error-response.schema.json",
+  "title": "QAG Typed API Error Response",
+  "description": "Standard typed error payload returned by all backend HTTP endpoints.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "message", "request_id", "timestamp"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "validation_error",
+        "authentication_required",
+        "invalid_credentials",
+        "token_expired",
+        "forbidden",
+        "project_not_found",
+        "task_not_found",
+        "resource_not_found",
+        "conflict",
+        "invalid_state_transition",
+        "idempotency_mismatch",
+        "rate_limited",
+        "internal_error"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "details": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "reason"],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timestamp": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/normalized-finding.schema.json",
+  "title": "QAG Normalized Tool Finding",
+  "description": "Common normalized output shape emitted by Unified Tool Registry adapters and specialist agents before authoritative persistence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool",
+    "severity",
+    "category",
+    "message",
+    "evidence_ref",
+    "reproducible"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "./common.schema.json#/$defs/SchemaVersion"
+    },
+    "tool": {
+      "$ref": "./common.schema.json#/$defs/ToolName",
+      "description": "Tool or scanner name (e.g. 'semgrep', 'pytest', 'vitest', 'playwright', 'trivy', 'axe-core')."
+    },
+    "severity": {
+      "$ref": "./common.schema.json#/$defs/Severity"
+    },
+    "category": {
+      "$ref": "./common.schema.json#/$defs/FindingCategory"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Normalized finding description."
+    },
+    "rule_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Scanner rule ID, test node ID, or audit criterion."
+    },
+    "file": {
+      "$ref": "./common.schema.json#/$defs/RelativePath",
+      "description": "Primary workspace-relative file path affected by the finding."
+    },
+    "line": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based start line number in the affected file."
+    },
+    "end_line": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "column": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "end_column": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "file_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/FileRef"
+      },
+      "description": "Additional or multi-file diagnostic locations."
+    },
+    "evidence_ref": {
+      "$ref": "./common.schema.json#/$defs/TypedRef",
+      "description": "Artifact or evidence reference backing this finding (e.g. 'artifact:run-991')."
+    },
+    "reproducible": {
+      "type": "boolean",
+      "description": "Whether the finding was deterministically reproduced."
+    },
+    "reproduction_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "proposed_fix": {
+      "type": "string",
+      "maxLength": 4000
+    }
+  }
+}

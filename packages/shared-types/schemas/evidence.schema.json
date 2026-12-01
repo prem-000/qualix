@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/evidence.schema.json",
+  "title": "QAG Evidence",
+  "description": "Immutable verification or tool execution evidence linking a task attempt to a stored artifact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "project_id", "task_id", "attempt_id", "type", "artifact_ref", "result"],
+  "properties": {
+    "schema_version": {
+      "$ref": "./common.schema.json#/$defs/SchemaVersion"
+    },
+    "id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "project_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "task_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "attempt_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "$ref": "./common.schema.json#/$defs/EvidenceType"
+    },
+    "artifact_ref": {
+      "$ref": "./common.schema.json#/$defs/TypedRef",
+      "description": "Reference to artifact stored in object storage or protected volume (e.g. 'artifact:run-482')."
+    },
+    "result": {
+      "$ref": "./common.schema.json#/$defs/EvidenceResult"
+    },
+    "tool": {
+      "$ref": "./common.schema.json#/$defs/ToolName"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "verified_by_auditor": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the Independent Evidence Auditor or Verification Engine validated reproducibility."
+    },
+    "checksum_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Optional SHA-256 digest of the stored artifact to prevent tampering."
+    },
+    "created_at": {
+      "$ref": "./common.schema.json#/$defs/Timestamp"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Structured non-secret tool metrics (e.g. test counts, duration, exit code)."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "evt_bad_task_id",
+  "project_id": "proj-qag",
+  "sequence": 2,
+  "type": "agent.assigned",
+  "occurred_at": "2026-11-28T10:04:00Z",
+  "task_id": null,
+  "attempt": 1,
+  "actor": {
+    "kind": "system",
+    "name": "scheduler"
+  },
+  "payload": {
+    "agent": "implementation",
+    "allowed_tools": ["fs.read"]
+  },
+  "schema_version": 1
+}

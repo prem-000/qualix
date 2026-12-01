@@ -1,0 +1,21 @@
+{
+  "id": "evt_012",
+  "project_id": "proj-qag",
+  "sequence": 12,
+  "type": "agent.finished",
+  "occurred_at": "2026-11-28T10:11:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "agent", "name": "implementation" },
+  "payload": {
+    "agent": "implementation",
+    "attempt_id": "att-001",
+    "status": "completed_unverified",
+    "summary": "Completed implementation awaiting verification",
+    "evidence_refs": ["evidence:evd-001"],
+    "finding_ids": [],
+    "changes_count": 1,
+    "duration_ms": 4200
+  },
+  "schema_version": 1
+}

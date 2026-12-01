@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/approval.schema.json",
+  "title": "QAG Approval API Contracts",
+  "description": "Request and response contracts for POST /projects/{id}/approvals.",
+  "$defs": {
+    "RecordApprovalRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_ref", "decision"],
+      "properties": {
+        "subject_ref": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TypedRef",
+          "description": "Target change, patch, command, or task reference (e.g. 'change:CHG-014' or 'task:TASK-003')."
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "apply_patch",
+            "run_command",
+            "install_dependencies",
+            "network_access",
+            "plan_approval",
+            "plan_rework",
+            "model_consent_granted",
+            "other"
+          ],
+          "default": "apply_patch"
+        },
+        "decision": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/ApprovalDecision"
+        },
+        "comment": {
+          "type": ["string", "null"],
+          "maxLength": 2000,
+          "default": null
+        },
+        "expected_task_version": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "default": null,
+          "description": "Optional optimistic concurrency guard when approval affects a task state."
+        }
+      }
+    },
+    "ApprovalResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approval", "idempotent_replay", "resulting_task_status"],
+      "properties": {
+        "approval": {
+          "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Approval"
+        },
+        "idempotent_replay": {
+          "type": "boolean"
+        },
+        "resulting_task_status": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TaskStatus" }
+          ]
+        }
+      }
+    }
+  }
+}

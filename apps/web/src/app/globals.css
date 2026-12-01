@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "../../../../packages/design-tokens/tokens.css";
+
+body {
+  background-color: var(--qag-bg);
+  color: var(--qag-text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--qag-info);
+  outline-offset: 2px;
+}
+

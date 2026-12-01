@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "att-001",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "agent": "implementation",
+  "started_at": "2026-11-28T10:05:00Z",
+  "ended_at": "2026-11-28T10:12:00Z",
+  "outcome": "completed_unverified",
+  "tool_calls_used": 6,
+  "evidence_refs": ["evd-001"],
+  "failure_reason": null
+}

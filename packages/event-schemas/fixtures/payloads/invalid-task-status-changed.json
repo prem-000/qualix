@@ -1,0 +1,5 @@
+{
+  "from_status": "Planned",
+  "to_status": "Verified",
+  "evidence_refs": ["evidence:evd-001"]
+}

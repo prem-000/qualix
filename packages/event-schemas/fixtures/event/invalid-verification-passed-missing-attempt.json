@@ -1,0 +1,18 @@
+{
+  "id": "evt_bad_ver_attempt",
+  "project_id": "proj-qag",
+  "sequence": 5,
+  "type": "verification.passed",
+  "occurred_at": "2026-11-28T10:25:00Z",
+  "task_id": "TASK-001",
+  "attempt": null,
+  "actor": {
+    "kind": "system",
+    "name": "verification-engine"
+  },
+  "payload": {
+    "auditor": "evidence_auditor",
+    "evidence_refs": ["evidence:evd-001"]
+  },
+  "schema_version": 1
+}

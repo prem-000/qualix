@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/auth.schema.json",
+  "title": "QAG Authentication Contracts",
+  "description": "Session login and token refresh request/response schemas.",
+  "$defs": {
+    "LoginRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "password"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 256,
+          "writeOnly": true
+        },
+        "client": {
+          "type": "string",
+          "enum": ["vscode_extension", "web", "cli"],
+          "default": "vscode_extension"
+        }
+      }
+    },
+    "RefreshRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["refresh_token"],
+      "properties": {
+        "refresh_token": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 2048,
+          "writeOnly": true
+        }
+      }
+    },
+    "TokenResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["access_token", "refresh_token", "token_type", "expires_in"],
+      "properties": {
+        "access_token": {
+          "type": "string",
+          "minLength": 16
+        },
+        "refresh_token": {
+          "type": "string",
+          "minLength": 16
+        },
+        "token_type": {
+          "const": "Bearer"
+        },
+        "expires_in": {
+          "type": "integer",
+          "minimum": 60,
+          "description": "Access token lifetime in seconds."
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

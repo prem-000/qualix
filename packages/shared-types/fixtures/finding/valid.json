@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "fnd-001",
+  "project_id": "proj-qag",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "category": "testing",
+  "severity": "high",
+  "status": "open",
+  "title": "Retry backoff test missing",
+  "message": "Offline retry does not preserve Idempotency-Key across restarts.",
+  "tool": "vitest",
+  "agent": "testing",
+  "rule_id": "queue-retry-idempotency",
+  "evidence_id": "evd-002",
+  "evidence_ref": "artifact:run-002",
+  "file_refs": [
+    {
+      "path": "apps/extension/src/project-sync/queue.ts",
+      "line": 42,
+      "end_line": 55
+    }
+  ],
+  "reproducible": true,
+  "reproduction_steps": ["Run vitest queue.spec.ts"],
+  "proposed_fix": {
+    "description": "Persist Idempotency-Key alongside batch_id in local storage.",
+    "diff_ref": "artifact:patch-002",
+    "requires_approval": true
+  },
+  "certainty": "verified_fact",
+  "verified_by_auditor": true,
+  "created_at": "2026-11-28T10:20:00Z",
+  "updated_at": "2026-11-28T10:20:00Z"
+}

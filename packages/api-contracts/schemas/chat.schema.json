@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/chat.schema.json",
+  "title": "QAG Project Intelligence Chat Contracts",
+  "description": "Grounded project-aware chat request and response schemas enforcing certainty labels and record citations.",
+  "$defs": {
+    "ChatRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question"],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "conversation_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null
+        },
+        "focus_task_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null
+        }
+      }
+    },
+    "ChatCitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_ref", "record_type", "summary"],
+      "properties": {
+        "record_ref": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+        },
+        "record_type": {
+          "type": "string",
+          "enum": ["task", "change", "finding", "evidence", "decision", "requirement", "plan", "approval"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "GroundedSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "certainty", "record_refs"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "certainty": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/CertaintyLabel"
+        },
+        "record_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+          },
+          "description": "Supporting project state record references. Must be non-empty for verified_fact statements."
+        }
+      },
+      "if": {
+        "properties": {
+          "certainty": { "const": "verified_fact" }
+        },
+        "required": ["certainty"]
+      },
+      "then": {
+        "properties": {
+          "record_refs": { "minItems": 1 }
+        }
+      }
+    },
+    "ChatResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "answer_id",
+        "project_id",
+        "answer",
+        "segments",
+        "citations",
+        "grounded_at",
+        "private_ide_chat_accessed"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/SchemaVersion"
+        },
+        "answer_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "conversation_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/GroundedSegment"
+          }
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChatCitation"
+          }
+        },
+        "grounded_at": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+        },
+        "context_sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "Project event sequence at which this answer was grounded; used with Idempotency-Key to detect stale replays."
+        },
+        "idempotent_replay": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when replayed from the same state sequence and Idempotency-Key."
+        },
+        "data_stale": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when the IDE extension connection is stale or offline."
+        },
+        "private_ide_chat_accessed": {
+          "const": false,
+          "description": "Explicit guarantee that private IDE chat content was not read unless a consented integration is enabled."
+        }
+      }
+    }
+  }
+}

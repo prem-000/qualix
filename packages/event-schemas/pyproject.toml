@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qag-event-schemas"
+version = "1.0.0"
+description = "Generated Pydantic v2 event envelope and payload models from QAG event-schemas"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = ["pydantic>=2.10", "jsonschema>=4.20", "qag-shared-types"]
+
+[tool.setuptools.packages.find]
+where = ["python"]

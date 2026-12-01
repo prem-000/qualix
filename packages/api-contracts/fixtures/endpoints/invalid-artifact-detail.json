@@ -1,0 +1,7 @@
+{
+  "artifact_id": "artifact-001",
+  "project_id": "proj-qag",
+  "content_type": "text/plain",
+  "checksum_sha256": "not-a-valid-sha256!",
+  "content": "Hello"
+}

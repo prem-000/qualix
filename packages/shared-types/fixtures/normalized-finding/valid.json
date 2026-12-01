@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "tool": "semgrep",
+  "severity": "high",
+  "category": "security",
+  "message": "Potential SQL string interpolation in query builder",
+  "rule_id": "python.sqlalchemy.security.audit.avoid-sqlalchemy-text",
+  "file": "apps/api/projects/queries.py",
+  "line": 42,
+  "end_line": 44,
+  "column": 5,
+  "end_column": 60,
+  "file_refs": [
+    {
+      "path": "apps/api/projects/queries.py",
+      "line": 42,
+      "end_line": 44
+    }
+  ],
+  "evidence_ref": "artifact:scan-991",
+  "reproducible": true,
+  "reproduction_steps": ["Run semgrep --config p/python apps/api/projects/queries.py"],
+  "proposed_fix": "Use parameterized SQLAlchemy bindparam() instead of f-strings."
+}

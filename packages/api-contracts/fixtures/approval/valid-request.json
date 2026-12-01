@@ -1,0 +1,7 @@
+{
+  "subject_ref": "change:chg-001",
+  "action_type": "apply_patch",
+  "decision": "approve",
+  "comment": "Verified test run attached.",
+  "expected_task_version": 2
+}

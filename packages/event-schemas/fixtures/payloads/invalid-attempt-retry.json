@@ -1,0 +1,6 @@
+{
+  "previous_attempt": 1,
+  "new_attempt": 1,
+  "agent": "testing",
+  "reason": "new_attempt must be >= 2"
+}

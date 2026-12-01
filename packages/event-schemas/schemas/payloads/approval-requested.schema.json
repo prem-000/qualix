@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/approval-requested.schema.json",
+  "title": "approval.requested Payload",
+  "description": "Emitted when a consequential action (patch, command, dependency install, network access) requires explicit developer approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "action_type", "subject_ref", "summary"],
+  "properties": {
+    "approval_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "action_type": {
+      "type": "string",
+      "enum": [
+        "apply_patch",
+        "run_command",
+        "install_dependencies",
+        "network_access",
+        "plan_approval",
+        "plan_rework",
+        "model_consent_granted",
+        "other"
+      ]
+    },
+    "subject_ref": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+    },
+    "proposing_agent": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/AgentIdentifier"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "diff_ref": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "action_type": { "const": "apply_patch" }
+    },
+    "required": ["action_type"]
+  },
+  "then": {
+    "required": ["diff_ref"]
+  }
+}

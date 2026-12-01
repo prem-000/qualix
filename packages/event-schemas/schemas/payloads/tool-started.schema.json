@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/tool-started.schema.json",
+  "title": "tool.started Payload",
+  "description": "Emitted when the Unified Tool Registry starts executing a validated tool call.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tool_name", "call_id"],
+  "properties": {
+    "tool_name": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/ToolName"
+    },
+    "call_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "adapter": {
+      "type": "string",
+      "enum": ["library", "cli", "sdk", "mcp", "sandbox_service"]
+    },
+    "requires_approval": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

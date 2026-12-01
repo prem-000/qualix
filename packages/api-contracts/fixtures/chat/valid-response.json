@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "answer_id": "ans-001",
+  "project_id": "proj-qag",
+  "conversation_id": "conv-001",
+  "answer": "TASK-001 is Verified based on evd-001.",
+  "segments": [
+    {
+      "text": "TASK-001 is Verified with attached test run evidence.",
+      "certainty": "verified_fact",
+      "record_refs": ["task:TASK-001", "evidence:evd-001"]
+    }
+  ],
+  "citations": [
+    {
+      "record_ref": "task:TASK-001",
+      "record_type": "task",
+      "summary": "TASK-001 status is Verified"
+    }
+  ],
+  "grounded_at": "2026-11-28T11:05:00Z",
+  "data_stale": false,
+  "private_ide_chat_accessed": false
+}

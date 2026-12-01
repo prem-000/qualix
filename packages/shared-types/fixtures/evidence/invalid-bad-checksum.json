@@ -1,0 +1,9 @@
+{
+  "id": "evd-001",
+  "task_id": "TASK-001",
+  "attempt_id": "att-001",
+  "type": "test_run",
+  "artifact_ref": "artifact:run-001",
+  "result": "pass",
+  "checksum_sha256": "not-a-valid-sha256"
+}

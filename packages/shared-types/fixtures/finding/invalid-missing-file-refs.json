@@ -1,0 +1,10 @@
+{
+  "id": "fnd-001",
+  "project_id": "proj-qag",
+  "category": "testing",
+  "severity": "high",
+  "status": "open",
+  "message": "Finding missing file_refs",
+  "evidence_id": "evd-002",
+  "certainty": "agent_reported_unverified"
+}

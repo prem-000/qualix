@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/event.schema.json",
+  "title": "QAG Typed Project Event",
+  "description": "Strict discriminated union combining the shared Event Envelope with the exact payload schema for each of the 16 QAG event types.",
+  "allOf": [
+    {
+      "$ref": "./event-envelope.schema.json"
+    },
+    {
+      "oneOf": [
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "agent.assigned" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/agent-assigned.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "evidence.submitted" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/evidence-submitted.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "agent.started" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/agent-started.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "tool.started" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/tool-started.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "tool.finished" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/tool-finished.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "agent.handoff" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/agent-handoff.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "agent.finished" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/agent-finished.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "verification.started" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/verification-started.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "verification.passed" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/verification-passed.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "verification.failed" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 1 },
+            "payload": { "$ref": "./payloads/verification-failed.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "attempt.retry" },
+            "task_id": { "type": "string" },
+            "attempt": { "type": "integer", "minimum": 2 },
+            "payload": { "$ref": "./payloads/attempt-retry.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "payload"],
+          "properties": {
+            "type": { "const": "task.status_changed" },
+            "task_id": { "type": "string" },
+            "payload": { "$ref": "./payloads/task-status-changed.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "payload"],
+          "properties": {
+            "type": { "const": "task.next_selected" },
+            "task_id": { "type": ["string", "null"] },
+            "payload": { "$ref": "./payloads/task-next-selected.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "payload"],
+          "properties": {
+            "type": { "const": "change.detected" },
+            "payload": { "$ref": "./payloads/change-detected.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "payload"],
+          "properties": {
+            "type": { "const": "approval.requested" },
+            "payload": { "$ref": "./payloads/approval-requested.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "payload"],
+          "properties": {
+            "type": { "const": "approval.recorded" },
+            "payload": { "$ref": "./payloads/approval-recorded.schema.json" }
+          }
+        },
+        {
+          "required": ["type", "task_id", "attempt", "payload"],
+          "properties": {
+            "type": { "const": "plan.revised" },
+            "task_id": { "type": ["string", "null"] },
+            "attempt": { "type": ["integer", "null"], "minimum": 1 },
+            "payload": { "$ref": "./payloads/plan-revised.schema.json" }
+          }
+        }
+      ]
+    }
+  ]
+}

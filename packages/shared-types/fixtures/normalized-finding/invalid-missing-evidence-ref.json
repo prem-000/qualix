@@ -1,0 +1,7 @@
+{
+  "tool": "semgrep",
+  "severity": "high",
+  "category": "security",
+  "message": "Missing evidence_ref",
+  "reproducible": true
+}

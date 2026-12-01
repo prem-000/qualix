@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/approval-recorded.schema.json",
+  "title": "approval.recorded Payload",
+  "description": "Emitted when a developer records an approve, reject, or rework decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "subject_ref", "decision"],
+  "properties": {
+    "approval_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "subject_ref": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+    },
+    "decision": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/ApprovalDecision"
+    },
+    "comment": {
+      "type": ["string", "null"],
+      "maxLength": 2000,
+      "default": null
+    }
+  }
+}

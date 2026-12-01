@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task": {
+    "id": "TASK-001",
+    "project_id": "proj-qag",
+    "name": "Implement workspace sync",
+    "status": "InProgress",
+    "priority": "high",
+    "owner": "implementation",
+    "scope": ["apps/extension/**"],
+    "acceptance_criteria": ["Sync works"],
+    "version": 2
+  },
+  "dependencies": [],
+  "dependents": ["TASK-002"],
+  "attempts": [],
+  "evidence": [],
+  "findings": [],
+  "linked_changes": [],
+  "approvals": [],
+  "decisions": []
+}

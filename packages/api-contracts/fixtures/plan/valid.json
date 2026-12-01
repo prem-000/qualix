@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project_id": "proj-qag",
+  "plan_version": 1,
+  "plan_status": "active",
+  "current_phase": "research_validation",
+  "tasks": [
+    {
+      "schema_version": 1,
+      "id": "TASK-001",
+      "project_id": "proj-qag",
+      "name": "Implement workspace sync",
+      "status": "Ready",
+      "priority": "high",
+      "owner": "implementation",
+      "scope": ["apps/extension/**"],
+      "acceptance_criteria": ["Sync works"],
+      "version": 1
+    }
+  ],
+  "dependencies": [],
+  "next_eligible_task_ids": ["TASK-001"],
+  "recent_decisions": [],
+  "revisions": [],
+  "updated_at": "2026-11-28T10:00:00Z"
+}

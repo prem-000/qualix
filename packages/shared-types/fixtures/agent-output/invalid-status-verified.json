@@ -1,0 +1,10 @@
+{
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "status": "verified",
+  "summary": "Self-claimed verification",
+  "changes": [],
+  "findings": [],
+  "evidence": [],
+  "claims": ["Verified everything myself"]
+}

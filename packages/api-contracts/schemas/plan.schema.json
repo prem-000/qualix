@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/plan.schema.json",
+  "title": "QAG Master Plan Response",
+  "description": "Authoritative project master plan and dependency graph returned by GET /projects/{id}/plan.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "plan_version",
+    "current_phase",
+    "tasks",
+    "dependencies",
+    "next_eligible_task_ids",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/SchemaVersion"
+    },
+    "project_id": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "plan_status": {
+      "type": "string",
+      "enum": ["draft", "pending_approval", "active", "rework_requested"],
+      "default": "active"
+    },
+    "current_phase": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/ProjectPhase"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/task.schema.json"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/task.schema.json#/$defs/TaskDependency"
+      }
+    },
+    "next_eligible_task_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+      },
+      "description": "Tasks whose dependencies are all Verified and that satisfy readiness checks."
+    },
+    "recent_decisions": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Decision"
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../shared-types/schemas/project.schema.json#/$defs/PlanRevision"
+      }
+    },
+    "updated_at": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "approval_id": "apr-001",
+  "action_type": "apply_patch",
+  "subject_ref": "bad-ref",
+  "summary": "Missing typed ref prefix"
+}

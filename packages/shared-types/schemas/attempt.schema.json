@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/attempt.schema.json",
+  "title": "QAG Task Attempt",
+  "description": "Immutable record of a single specialist agent execution attempt on a task.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "task_id", "attempt", "agent", "started_at", "outcome"],
+  "properties": {
+    "schema_version": {
+      "$ref": "./common.schema.json#/$defs/SchemaVersion"
+    },
+    "id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "task_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based monotonic attempt number within the task."
+    },
+    "agent": {
+      "$ref": "./common.schema.json#/$defs/AgentIdentifier"
+    },
+    "started_at": {
+      "$ref": "./common.schema.json#/$defs/Timestamp"
+    },
+    "ended_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null
+    },
+    "outcome": {
+      "$ref": "./common.schema.json#/$defs/AttemptOutcome"
+    },
+    "tool_calls_used": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "evidence_refs": {
+      "type": "array",
+      "default": [],
+      "uniqueItems": true,
+      "items": {
+        "$ref": "./common.schema.json#/$defs/EntityId"
+      }
+    },
+    "failure_reason": {
+      "type": ["string", "null"],
+      "maxLength": 2000,
+      "default": null
+    }
+  }
+}

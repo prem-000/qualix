@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/project.schema.json",
+  "title": "QAG Project Domain Records",
+  "description": "Core project governance entities: Project, Requirement, Decision, Approval, and AuditLog.",
+  "$defs": {
+    "ProjectSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_patch_approval": {
+          "type": "boolean",
+          "default": true
+        },
+        "require_command_approval": {
+          "type": "boolean",
+          "default": true
+        },
+        "allow_network_in_sandbox": {
+          "type": "boolean",
+          "default": false
+        },
+        "model_provider": {
+          "type": "string",
+          "enum": ["gemini", "claude", "openai", "local"],
+          "default": "gemini"
+        },
+        "model_consent_granted": {
+          "type": "boolean",
+          "default": false
+        },
+        "upload_diff_mode": {
+          "type": "string",
+          "enum": ["metadata_only", "diff_summary", "approved_content"],
+          "default": "diff_summary"
+        }
+      }
+    },
+    "Project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "owner", "settings", "current_phase"],
+      "properties": {
+        "schema_version": {
+          "$ref": "./common.schema.json#/$defs/SchemaVersion"
+        },
+        "id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "repository_url": {
+          "type": ["string", "null"],
+          "maxLength": 512,
+          "default": null
+        },
+        "settings": {
+          "$ref": "#/$defs/ProjectSettings"
+        },
+        "current_phase": {
+          "$ref": "./common.schema.json#/$defs/ProjectPhase"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "plan_status": {
+          "type": "string",
+          "enum": ["draft", "pending_approval", "active", "rework_requested"],
+          "default": "active"
+        },
+        "created_at": {
+          "$ref": "./common.schema.json#/$defs/Timestamp"
+        },
+        "updated_at": {
+          "$ref": "./common.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "Requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "project_id", "text", "source", "status"],
+      "properties": {
+        "schema_version": {
+          "$ref": "./common.schema.json#/$defs/SchemaVersion"
+        },
+        "id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Origin document or user requirement source."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "planned", "in_progress", "verified", "deferred"]
+        }
+      }
+    },
+    "Decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "project_id", "kind", "rationale", "created_at"],
+      "properties": {
+        "schema_version": {
+          "$ref": "./common.schema.json#/$defs/SchemaVersion"
+        },
+        "id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "plan_created",
+            "plan_revised",
+            "plan_approved",
+            "next_task_selected",
+            "task_assigned",
+            "verification_passed",
+            "rework_triggered",
+            "attempt_retry",
+            "provider_selected",
+            "conflict_reconciliation",
+            "escalation"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "task_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null
+        },
+        "evidence_refs": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "./common.schema.json#/$defs/TypedRef"
+          }
+        },
+        "created_at": {
+          "$ref": "./common.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "Approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "project_id", "subject_ref", "decision", "actor", "created_at"],
+      "properties": {
+        "schema_version": {
+          "$ref": "./common.schema.json#/$defs/SchemaVersion"
+        },
+        "id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "subject_ref": {
+          "$ref": "./common.schema.json#/$defs/TypedRef"
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "apply_patch",
+            "run_command",
+            "install_dependencies",
+            "network_access",
+            "plan_approval",
+            "plan_rework",
+            "model_consent_granted",
+            "other"
+          ]
+        },
+        "decision": {
+          "$ref": "./common.schema.json#/$defs/ApprovalDecision"
+        },
+        "actor": {
+          "$ref": "./common.schema.json#/$defs/Actor"
+        },
+        "comment": {
+          "type": ["string", "null"],
+          "maxLength": 2000,
+          "default": null
+        },
+        "created_at": {
+          "$ref": "./common.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "AuditLog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "actor", "action", "target", "created_at"],
+      "properties": {
+        "schema_version": {
+          "$ref": "./common.schema.json#/$defs/SchemaVersion"
+        },
+        "id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "actor": {
+          "$ref": "./common.schema.json#/$defs/Actor"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target": {
+          "$ref": "./common.schema.json#/$defs/TypedRef"
+        },
+        "created_at": {
+          "$ref": "./common.schema.json#/$defs/Timestamp"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "PlanRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "project_id", "plan_version", "revision_kind", "summary", "affected_task_ids", "actor", "created_at"],
+      "properties": {
+        "schema_version": {
+          "$ref": "./common.schema.json#/$defs/SchemaVersion"
+        },
+        "id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "./common.schema.json#/$defs/EntityId"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "revision_kind": {
+          "type": "string",
+          "enum": [
+            "initial",
+            "task_added",
+            "task_updated",
+            "dependency_updated",
+            "rework_added",
+            "reconciliation_added",
+            "reordered"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "affected_task_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "./common.schema.json#/$defs/EntityId"
+          }
+        },
+        "decision_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null
+        },
+        "actor": {
+          "$ref": "./common.schema.json#/$defs/Actor"
+        },
+        "created_at": {
+          "$ref": "./common.schema.json#/$defs/Timestamp"
+        }
+      }
+    }
+  }
+}

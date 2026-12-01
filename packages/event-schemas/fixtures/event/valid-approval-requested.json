@@ -1,0 +1,20 @@
+{
+  "id": "evt_009",
+  "project_id": "proj-qag",
+  "sequence": 9,
+  "type": "approval.requested",
+  "occurred_at": "2026-11-28T10:08:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "system", "name": "approval-gate" },
+  "payload": {
+    "approval_id": "apr-001",
+    "action_type": "apply_patch",
+    "subject_ref": "change:chg-001",
+    "proposing_agent": "implementation",
+    "summary": "Apply retry queue patch",
+    "diff_ref": "artifact:patch-001",
+    "evidence_refs": ["evidence:evd-001"]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/finding.schema.json",
+  "title": "QAG Finding",
+  "description": "Persisted, traceable quality, security, accessibility, runtime, architecture, visual, or verification finding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "project_id",
+    "category",
+    "severity",
+    "status",
+    "message",
+    "evidence_id",
+    "file_refs",
+    "certainty"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "./common.schema.json#/$defs/SchemaVersion"
+    },
+    "id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "project_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "task_id": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "default": null,
+      "description": "Associated task ID if linked to a planned task."
+    },
+    "attempt": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "default": null
+    },
+    "category": {
+      "$ref": "./common.schema.json#/$defs/FindingCategory"
+    },
+    "severity": {
+      "$ref": "./common.schema.json#/$defs/Severity"
+    },
+    "status": {
+      "$ref": "./common.schema.json#/$defs/FindingStatus"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "tool": {
+      "$ref": "./common.schema.json#/$defs/ToolName"
+    },
+    "agent": {
+      "$ref": "./common.schema.json#/$defs/AgentIdentifier"
+    },
+    "rule_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "evidence_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId",
+      "description": "Foreign key to the stored Evidence record."
+    },
+    "evidence_ref": {
+      "$ref": "./common.schema.json#/$defs/TypedRef",
+      "description": "Typed reference to the backing artifact (e.g. 'artifact:run-991')."
+    },
+    "file_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/FileRef"
+      },
+      "description": "Affected file locations surfaced in IDE diagnostics and Quality Center."
+    },
+    "reproducible": {
+      "type": "boolean",
+      "default": false
+    },
+    "reproduction_steps": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "proposed_fix": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "diff_ref": {
+          "$ref": "./common.schema.json#/$defs/TypedRef"
+        },
+        "requires_approval": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "default": null
+    },
+    "certainty": {
+      "type": "string",
+      "enum": ["verified_fact", "agent_reported_unverified"],
+      "description": "Indicates whether the Independent Evidence Auditor / Verification Engine confirmed the finding."
+    },
+    "verified_by_auditor": {
+      "type": "boolean",
+      "default": false
+    },
+    "created_at": {
+      "$ref": "./common.schema.json#/$defs/Timestamp"
+    },
+    "updated_at": {
+      "$ref": "./common.schema.json#/$defs/Timestamp"
+    }
+  },
+  "if": {
+    "properties": {
+      "certainty": { "const": "verified_fact" }
+    },
+    "required": ["certainty"]
+  },
+  "then": {
+    "required": ["verified_by_auditor"],
+    "properties": {
+      "verified_by_auditor": { "const": true }
+    }
+  }
+}

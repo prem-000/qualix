@@ -1,0 +1,176 @@
+{
+  "name": "qag-vscode",
+  "displayName": "Quality Assurance Guardian",
+  "description": "QAG IDE extension for workspace monitoring, permission-gated sync, and live SSE event streaming.",
+  "version": "0.1.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:qag.connect",
+    "onCommand:qag.startRuntime",
+    "onCommand:qag.stopRuntime",
+    "onCommand:qag.restartRuntime",
+    "onCommand:qag.runtimeStatus",
+    "onCommand:qag.configureGeminiApiKey",
+    "onCommand:qag.signInWithGoogle",
+    "onCommand:qag.disconnect",
+    "onCommand:qag.openDashboard",
+    "onCommand:qag.generatePlan",
+    "onCommand:qag.showPlan",
+    "onCommand:qag.refreshPlan",
+    "onCommand:qag.reviewPatch",
+    "onCommand:qag.showActivity",
+    "onCommand:qag.reassessPhase",
+    "onCommand:qag.requestModelAssistance",
+    "onView:qag.taskTree",
+    "onView:qag.activityView",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "qag.connect",
+        "title": "QAG: Connect Workspace"
+      },
+      {
+        "command": "qag.startRuntime",
+        "title": "QAG: Start Runtime"
+      },
+      {
+        "command": "qag.stopRuntime",
+        "title": "QAG: Stop Runtime"
+      },
+      {
+        "command": "qag.restartRuntime",
+        "title": "QAG: Restart Runtime"
+      },
+      {
+        "command": "qag.runtimeStatus",
+        "title": "QAG: Runtime Status"
+      },
+      {
+        "command": "qag.configureGeminiApiKey",
+        "title": "QAG: Configure Gemini API Key"
+      },
+      {
+        "command": "qag.signInWithGoogle",
+        "title": "QUALIX: Sign in with Google"
+      },
+      {
+        "command": "qag.disconnect",
+        "title": "QAG: Disconnect Workspace"
+      },
+      {
+        "command": "qag.openDashboard",
+        "title": "QAG: Open Dashboard"
+      },
+      {
+        "command": "qag.generatePlan",
+        "title": "QAG: Generate Master Plan"
+      },
+      {
+        "command": "qag.showPlan",
+        "title": "QAG: Show Master Plan"
+      },
+      {
+        "command": "qag.refreshPlan",
+        "title": "QAG: Refresh Plan & Findings"
+      },
+      {
+        "command": "qag.reviewPatch",
+        "title": "QAG: Review Proposed Patch"
+      },
+      {
+        "command": "qag.showActivity",
+        "title": "QAG: Show Activity & Quick Help"
+      },
+      {
+        "command": "qag.reassessPhase",
+        "title": "QAG: Reassess Project Phases"
+      },
+      {
+        "command": "qag.requestModelAssistance",
+        "title": "QAG: Request IDE Model Assistance for Task"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "qag.taskTree",
+          "name": "QAG Tasks & Plan"
+        },
+        {
+          "id": "qag.activityView",
+          "name": "QUALIX Activity & Help"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Quality Assurance Guardian",
+      "properties": {
+        "qag.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000/api/v1",
+          "description": "QAG API v1 URL used when qag.runtime.mode is remote."
+        },
+        "qag.runtime.mode": {
+          "type": "string",
+          "enum": ["local", "remote"],
+          "default": "local",
+          "description": "Use the extension-managed local runtime or a separately managed remote backend."
+        },
+        "qag.runtime.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the local runtime and connect the current workspace when it opens."
+        },
+        "qag.runtime.port": {
+          "type": "integer",
+          "default": 8765,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Preferred loopback port for the local runtime; QAG selects a nearby free port if needed."
+        },
+        "qag.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Python 3.11+ executable path for the local runtime bootstrap."
+        },
+        "qag.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "Connected QAG Project ID."
+        },
+        "qag.projectConsent": {
+          "type": "object",
+          "default": {},
+          "description": "Per-project data consent and collection gate settings keyed by project_id."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/extension.ts --bundle --platform=node --format=esm --external:vscode --outfile=dist/extension.js",
+    "vscode:prepublish": "npm run build",
+    "build:dashboard": "npm run build --workspace @qag/web",
+    "prepare:runtime": "node scripts/prepare-runtime.cjs",
+    "package:vsix": "npm run build:dashboard && npm run prepare:runtime && vsce package --no-dependencies --allow-missing-repository && npm run test:package",
+    "test:package": "node scripts/verify-vsix.cjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@qag/api-contracts": "1.0.0",
+    "@qag/event-schemas": "1.0.0",
+    "@qag/shared-types": "1.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.21.5",
+    "yauzl": "^3.4.0"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/plan-revised.schema.json",
+  "title": "plan.revised Payload",
+  "description": "Emitted when the Master Planner creates or updates the authoritative project plan.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_version", "revision_kind", "summary", "affected_task_ids"],
+  "properties": {
+    "plan_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "revision_kind": {
+      "type": "string",
+      "enum": [
+        "initial",
+        "task_added",
+        "task_updated",
+        "dependency_updated",
+        "rework_added",
+        "reconciliation_added",
+        "reordered"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "affected_task_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+      }
+    },
+    "decision_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    }
+  }
+}

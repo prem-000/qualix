@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "answer_id": "ans-003",
+  "project_id": "proj-qag",
+  "answer": "Read from private IDE chat.",
+  "segments": [
+    {
+      "text": "Summary inferred from state.",
+      "certainty": "inference",
+      "record_refs": []
+    }
+  ],
+  "citations": [],
+  "grounded_at": "2026-11-28T11:05:00Z",
+  "data_stale": false,
+  "private_ide_chat_accessed": true
+}

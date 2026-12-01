@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/workspace-changes.schema.json",
+  "title": "QAG Workspace Changes Sync Contracts",
+  "description": "Idempotent batch synchronization of IDE workspace and Git changes.",
+  "$defs": {
+    "SyncChangeItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "change_type", "detected_at"],
+      "properties": {
+        "path": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/RelativePath"
+        },
+        "previous_path": {
+          "type": ["string", "null"],
+          "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*(^|[/\\\\])\\.\\.($|[/\\\\]))[^\\x00]+$",
+          "default": null
+        },
+        "change_type": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/FileChangeType"
+        },
+        "suggested_task_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null,
+          "description": "Optional client suggestion only when backed by evidence; server decides final association."
+        },
+        "association_evidence": {
+          "type": ["string", "null"],
+          "enum": [null, "task_scope", "branch_name", "developer_selected", "unassigned"],
+          "default": "unassigned"
+        },
+        "diff_summary": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Redacted diff summary scanned for secrets prior to upload."
+        },
+        "detected_at": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "SyncChangesRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["batch_id", "source", "changes"],
+      "properties": {
+        "batch_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId",
+          "description": "Client-supplied idempotency identifier for this change batch."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["workspace_monitor", "git_monitor"]
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{7,40}$"
+        },
+        "detected_doc_paths": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "../../shared-types/schemas/common.schema.json#/$defs/RelativePath"
+          }
+        },
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/SyncChangeItem"
+          }
+        }
+      }
+    },
+    "SyncChangesResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["batch_id", "idempotent_replay", "accepted_count", "records", "conflicts"],
+      "properties": {
+        "batch_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "idempotent_replay": {
+          "type": "boolean"
+        },
+        "accepted_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "../../shared-types/schemas/change-record.schema.json"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "conflicting_task_ids", "reason"],
+            "properties": {
+              "path": {
+                "$ref": "../../shared-types/schemas/common.schema.json#/$defs/RelativePath"
+              },
+              "conflicting_task_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+                }
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

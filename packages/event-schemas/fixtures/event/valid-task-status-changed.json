@@ -1,0 +1,17 @@
+{
+  "id": "evt_002",
+  "project_id": "proj-qag",
+  "sequence": 2,
+  "type": "task.status_changed",
+  "occurred_at": "2026-11-28T10:01:00Z",
+  "task_id": "TASK-001",
+  "attempt": null,
+  "actor": { "kind": "system", "name": "decision-engine" },
+  "payload": {
+    "from_status": "Planned",
+    "to_status": "Ready",
+    "task_version": 2,
+    "reason": "Dependencies satisfied"
+  },
+  "schema_version": 1
+}

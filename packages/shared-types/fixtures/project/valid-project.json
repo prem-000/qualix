@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "proj-qag",
+  "name": "Quality Assurance Guardian",
+  "owner": "dev-alice",
+  "repository_url": "https://github.com/example/qag",
+  "settings": {
+    "require_patch_approval": true,
+    "require_command_approval": true,
+    "allow_network_in_sandbox": false,
+    "model_provider": "gemini",
+    "model_consent_granted": true,
+    "upload_diff_mode": "diff_summary"
+  },
+  "current_phase": "research_validation",
+  "plan_version": 1,
+  "plan_status": "active",
+  "created_at": "2026-11-28T09:00:00Z",
+  "updated_at": "2026-11-28T10:00:00Z"
+}

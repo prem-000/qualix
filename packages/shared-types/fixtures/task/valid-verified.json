@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "TASK-001",
+  "project_id": "proj-qag",
+  "name": "Implement workspace sync",
+  "status": "Verified",
+  "priority": "high",
+  "owner": "implementation",
+  "scope": ["apps/extension/src/project-sync/**"],
+  "acceptance_criteria": ["Batches include batch_id and Idempotency-Key"],
+  "evidence_refs": ["evd-001"],
+  "version": 4,
+  "created_at": "2026-11-28T10:00:00Z",
+  "updated_at": "2026-11-28T11:00:00Z"
+}

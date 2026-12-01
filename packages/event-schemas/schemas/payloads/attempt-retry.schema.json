@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/attempt-retry.schema.json",
+  "title": "attempt.retry Payload",
+  "description": "Emitted when a new execution attempt is scheduled after a failure, timeout, or rework decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["previous_attempt", "new_attempt", "agent", "reason"],
+  "properties": {
+    "previous_attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "new_attempt": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "agent": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/AgentIdentifier"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "backoff_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/agent-finished.schema.json",
+  "title": "agent.finished Payload",
+  "description": "Emitted when a specialist agent finishes execution (reporting completed_unverified or a terminal failure state, never verified).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent", "status", "summary"],
+  "properties": {
+    "agent": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/AgentIdentifier"
+    },
+    "attempt_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed_unverified",
+        "failed",
+        "timed_out",
+        "blocked",
+        "cancelled",
+        "conflict_detected"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evidence_refs": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+      }
+    },
+    "finding_ids": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+      }
+    },
+    "changes_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/event-envelope.schema.json",
+  "title": "QAG Event Envelope",
+  "description": "Immutable per-project event envelope shared across backend event persistence, SSE delivery, IDE extension, and Live Agent Activity Graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "project_id",
+    "sequence",
+    "type",
+    "occurred_at",
+    "task_id",
+    "attempt",
+    "actor",
+    "payload",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId",
+      "description": "Globally unique event identifier for idempotent deduplication (e.g. 'evt_01HZX...')."
+    },
+    "project_id": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing per-project sequence number for strict ordering and gap replay."
+    },
+    "type": {
+      "$ref": "#/$defs/EventType"
+    },
+    "occurred_at": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+    },
+    "task_id": {
+      "type": ["string", "null"],
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Associated task ID when task-scoped, or null for project-level events (such as plan revisions or unassigned workspace changes)."
+    },
+    "attempt": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Associated execution attempt number, or null when not tied to an attempt."
+    },
+    "actor": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Actor"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Event-type-specific structured payload; constrained per event type in event.schema.json."
+    },
+    "schema_version": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/SchemaVersion"
+    }
+  },
+  "$defs": {
+    "EventType": {
+      "type": "string",
+      "enum": [
+        "agent.assigned",
+        "agent.started",
+        "tool.started",
+        "tool.finished",
+        "agent.handoff",
+        "agent.finished",
+        "verification.started",
+        "verification.passed",
+        "verification.failed",
+        "attempt.retry",
+        "task.status_changed",
+        "task.next_selected",
+        "change.detected",
+        "approval.requested",
+        "approval.recorded",
+        "plan.revised",
+        "evidence.submitted"
+      ],
+      "description": "Canonical QAG event types documented in docs/EVENTS.md."
+    }
+  }
+}

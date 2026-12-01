@@ -1,0 +1,18 @@
+{
+  "id": "evt_001",
+  "project_id": "proj-qag",
+  "sequence": 1,
+  "type": "plan.revised",
+  "occurred_at": "2026-11-28T10:00:00Z",
+  "task_id": null,
+  "attempt": null,
+  "actor": { "kind": "system", "name": "master-planner" },
+  "payload": {
+    "plan_version": 1,
+    "revision_kind": "initial",
+    "summary": "Created initial plan",
+    "affected_task_ids": ["TASK-001"],
+    "decision_id": "dec-001"
+  },
+  "schema_version": 1
+}

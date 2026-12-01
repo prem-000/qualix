@@ -1,0 +1,16 @@
+{
+  "id": "evt_013",
+  "project_id": "proj-qag",
+  "sequence": 13,
+  "type": "verification.started",
+  "occurred_at": "2026-11-28T10:12:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "system", "name": "verification-engine" },
+  "payload": {
+    "auditor": "evidence_auditor",
+    "criteria_count": 2,
+    "evidence_refs": ["evidence:evd-001"]
+  },
+  "schema_version": 1
+}

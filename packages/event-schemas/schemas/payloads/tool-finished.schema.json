@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/tool-finished.schema.json",
+  "title": "tool.finished Payload",
+  "description": "Emitted when a Unified Tool Registry call finishes, times out, or is denied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tool_name", "call_id", "status"],
+  "properties": {
+    "tool_name": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/ToolName"
+    },
+    "call_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "error", "timeout", "denied"]
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exit_code": {
+      "type": ["integer", "null"]
+    },
+    "evidence_ref": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+    },
+    "error_code": {
+      "type": "string",
+      "maxLength": 128
+    }
+  }
+}

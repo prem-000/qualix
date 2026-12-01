@@ -1,0 +1,23 @@
+{
+  "id": "evt_016",
+  "project_id": "proj-qag",
+  "sequence": 16,
+  "type": "verification.passed",
+  "occurred_at": "2026-11-28T10:25:00Z",
+  "task_id": "TASK-001",
+  "attempt": 2,
+  "actor": { "kind": "agent", "name": "evidence_auditor" },
+  "payload": {
+    "auditor": "evidence_auditor",
+    "evidence_refs": ["evidence:evd-003"],
+    "criteria_results": [
+      {
+        "criterion": "Offline queue retries safely without duplicates",
+        "passed": true,
+        "evidence_ref": "evidence:evd-003"
+      }
+    ],
+    "summary": "All acceptance criteria independently verified."
+  },
+  "schema_version": 1
+}

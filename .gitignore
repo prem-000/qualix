@@ -1,0 +1,38 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / TypeScript / Extension
+node_modules/
+dist/
+out/
+*.vsix
+*.tsbuildinfo
+.vitest/
+coverage/
+apps/extension/runtime/
+apps/web/.next/
+
+# Local environment & databases
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+debug.log

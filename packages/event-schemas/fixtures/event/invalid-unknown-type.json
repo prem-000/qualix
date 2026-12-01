@@ -1,0 +1,15 @@
+{
+  "id": "evt_unknown",
+  "project_id": "proj-qag",
+  "sequence": 99,
+  "type": "agent.invented",
+  "occurred_at": "2026-11-28T10:25:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": {
+    "kind": "system",
+    "name": "scheduler"
+  },
+  "payload": {},
+  "schema_version": 1
+}

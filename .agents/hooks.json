@@ -1,0 +1,42 @@
+{
+  "qag-universal-bridge": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "cd .. && .venv\\Scripts\\python.exe -m integrations.qag_mcp.hook_handler",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|multi_replace_file_content|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd .. && .venv\\Scripts\\python.exe -m integrations.qag_mcp.hook_handler",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|multi_replace_file_content|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd .. && .venv\\Scripts\\python.exe -m integrations.qag_mcp.hook_handler",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "cd .. && .venv\\Scripts\\python.exe -m integrations.qag_mcp.hook_handler",
+        "timeout": 10
+      }
+    ]
+  }
+}

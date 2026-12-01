@@ -1,0 +1,1179 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Quality Assurance Guardian (QAG) Backend API",
+    "version": "1.0.0",
+    "summary": "Shared FastAPI contract serving the IDE extension and web application.",
+    "description": "Authoritative REST and SSE contract for Quality Assurance Guardian (QAG).\nAll authoritative state transitions, planning decisions, and completion verification\nlive behind this backend API (see docs/BACKEND.md and docs/ARCHITECTURE.md).\n"
+  },
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "QAG Backend API v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Auth",
+      "description": "Session and token management"
+    },
+    {
+      "name": "Projects",
+      "description": "Project registration and summary state"
+    },
+    {
+      "name": "Sync",
+      "description": "Idempotent workspace and Git change synchronization"
+    },
+    {
+      "name": "Plan",
+      "description": "Master plan and task dependency graph"
+    },
+    {
+      "name": "Tasks",
+      "description": "Task details, attempts, evidence, and findings"
+    },
+    {
+      "name": "Approvals",
+      "description": "Human-in-the-loop decisions for consequential actions"
+    },
+    {
+      "name": "Artifacts",
+      "description": "Immutable verification and execution artifacts"
+    },
+    {
+      "name": "Findings",
+      "description": "Quality, security, accessibility, runtime, architecture, and visual findings"
+    },
+    {
+      "name": "Chat",
+      "description": "Grounded Project Intelligence Chat"
+    },
+    {
+      "name": "Events",
+      "description": "Real-time per-project event stream with replay support"
+    },
+    {
+      "name": "Settings",
+      "description": "Project security, sync, and model-provider settings"
+    }
+  ],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "authLogin",
+        "summary": "Authenticate user or extension client and issue session tokens",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/auth.schema.json#/$defs/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session tokens issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/auth.schema.json#/$defs/TokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "authRefresh",
+        "summary": "Exchange a valid refresh token for a fresh access token",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/auth.schema.json#/$defs/RefreshRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Refreshed tokens issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/auth.schema.json#/$defs/TokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/auth/revoke": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "revokeToken",
+        "summary": "Revoke an active access or refresh token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/endpoints.schema.json#/$defs/RevokeTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token revoked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/RevokeTokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "operationId": "listProjects",
+        "summary": "List projects accessible to the authenticated user",
+        "responses": {
+          "200": {
+            "description": "Project list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/ProjectListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Projects"
+        ],
+        "operationId": "registerProject",
+        "summary": "Register a project with QAG (idempotent via Idempotency-Key)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/project.schema.json#/$defs/RegisterProjectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Project registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/project.schema.json#/$defs/ProjectSummaryResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent replay of an existing registration request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/project.schema.json#/$defs/ProjectSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "operationId": "getProjectSummary",
+        "summary": "Retrieve project summary, current phase, and task status counts",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/project.schema.json#/$defs/ProjectSummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/projects/{id}/changes": {
+      "get": {
+        "tags": [
+          "Sync"
+        ],
+        "operationId": "listWorkspaceChanges",
+        "summary": "List workspace and Git change records for a project",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Workspace change records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/ChangeListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sync"
+        ],
+        "operationId": "syncWorkspaceChanges",
+        "summary": "Receive idempotent workspace and Git change batches from the IDE extension",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/workspace-changes.schema.json#/$defs/SyncChangesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Change batch accepted (or replayed idempotently)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/workspace-changes.schema.json#/$defs/SyncChangesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/plan": {
+      "get": {
+        "tags": [
+          "Plan"
+        ],
+        "operationId": "getProjectPlan",
+        "summary": "Retrieve the single authoritative master plan and task dependency graph",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Master plan and dependency edges",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/plan.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Plan"
+        ],
+        "operationId": "createOrSubmitPlan",
+        "summary": "Generate an AI master plan or submit a developer-authored plan",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/endpoints.schema.json#/$defs/PlanActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Master plan generated or updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/plan.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/tasks": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "listProjectTasks",
+        "summary": "List tasks for a project with optional status and priority filters",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/TaskStatus"
+            }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/Priority"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project task list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/TaskListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/tasks/{task_id}": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "operationId": "getTaskDetail",
+        "summary": "Retrieve task details, attempts, evidence, findings, and approvals",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "$ref": "#/components/parameters/TaskIdPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detailed task record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/task-detail.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/projects/{id}/approvals": {
+      "get": {
+        "tags": [
+          "Approvals"
+        ],
+        "operationId": "listProjectApprovals",
+        "summary": "List pending approval requests and recorded approval decisions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pending and recorded approvals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/ApprovalListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Approvals"
+        ],
+        "operationId": "recordApproval",
+        "summary": "Record a developer approve, reject, or rework decision (idempotent)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/approval.schema.json#/$defs/RecordApprovalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Approval decision recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/approval.schema.json#/$defs/ApprovalResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Idempotent replay of an earlier approval decision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/approval.schema.json#/$defs/ApprovalResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/findings": {
+      "get": {
+        "tags": [
+          "Findings"
+        ],
+        "operationId": "listProjectFindings",
+        "summary": "List normalized quality, security, accessibility, runtime, architecture, and visual findings",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/Severity"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/FindingCategory"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/FindingStatus"
+            }
+          },
+          {
+            "name": "task_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/EntityId"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated findings list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/findings-response.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/chat": {
+      "post": {
+        "tags": [
+          "Chat"
+        ],
+        "operationId": "queryProjectChat",
+        "summary": "Ask a project-grounded intelligence question citing stored records and certainty labels",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/chat.schema.json#/$defs/ChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grounded answer with certainty labels and citations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/chat.schema.json#/$defs/ChatResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/events/stream": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "operationId": "streamProjectEvents",
+        "summary": "Stream real-time project events via Server-Sent Events with gap-free resume",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "name": "last_event_id",
+            "in": "query",
+            "required": false,
+            "description": "Last received event ID or sequence marker for gap replay.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "required": false,
+            "description": "Standard SSE reconnect header for gap replay.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events stream of typed QAG project events",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "event",
+                    "data"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Event sequence or event ID mapped to SSE id field."
+                    },
+                    "event": {
+                      "$ref": "../event-schemas/schemas/event-envelope.schema.json#/$defs/EventType"
+                    },
+                    "data": {
+                      "$ref": "../event-schemas/schemas/event.schema.json"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/events": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "operationId": "listProjectEvents",
+        "summary": "List project events with sequence-based pagination",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "name": "after_sequence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated project events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/EventListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/projects/{id}/artifacts/{artifact_id}": {
+      "get": {
+        "tags": [
+          "Artifacts"
+        ],
+        "operationId": "getArtifactDetail",
+        "summary": "Retrieve immutable artifact metadata, SHA-256 checksum, and content",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          },
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "description": "Artifact identifier",
+            "schema": {
+              "$ref": "../shared-types/schemas/common.schema.json#/$defs/EntityId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Artifact details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./schemas/endpoints.schema.json#/$defs/ArtifactDetailResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/projects/{id}/settings": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getProjectSettings",
+        "summary": "Retrieve project security, sync, and model-provider settings",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current project settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../shared-types/schemas/project.schema.json#/$defs/ProjectSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "updateProjectSettings",
+        "summary": "Update project security, sync, or model-provider settings",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectIdPath"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./schemas/endpoints.schema.json#/$defs/UpdateSettingsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated project settings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../shared-types/schemas/project.schema.json#/$defs/ProjectSettings"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "ProjectIdPath": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Project identifier",
+        "schema": {
+          "$ref": "../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        }
+      },
+      "TaskIdPath": {
+        "name": "task_id",
+        "in": "path",
+        "required": true,
+        "description": "Task identifier",
+        "schema": {
+          "$ref": "../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        }
+      },
+      "IdempotencyKeyHeader": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "Client-supplied idempotency key ensuring safe retries on write endpoints.",
+        "schema": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._:-]{8,128}$"
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Authentication required or token invalid/expired",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/error-response.schema.json"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Authenticated caller lacks access to this project",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/error-response.schema.json"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Project, task, or target resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/error-response.schema.json"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Optimistic concurrency version mismatch, duplicate registration, or illegal state transition",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/error-response.schema.json"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Request payload failed Pydantic / JSON Schema validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "./schemas/error-response.schema.json"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Task": {
+        "$ref": "../shared-types/schemas/task.schema.json"
+      },
+      "Attempt": {
+        "$ref": "../shared-types/schemas/attempt.schema.json"
+      },
+      "Evidence": {
+        "$ref": "../shared-types/schemas/evidence.schema.json"
+      },
+      "ChangeRecord": {
+        "$ref": "../shared-types/schemas/change-record.schema.json"
+      },
+      "Finding": {
+        "$ref": "../shared-types/schemas/finding.schema.json"
+      },
+      "NormalizedToolFinding": {
+        "$ref": "../shared-types/schemas/normalized-finding.schema.json"
+      },
+      "AgentInput": {
+        "$ref": "../shared-types/schemas/agent-input.schema.json"
+      },
+      "AgentOutput": {
+        "$ref": "../shared-types/schemas/agent-output.schema.json"
+      },
+      "EventEnvelope": {
+        "$ref": "../event-schemas/schemas/event-envelope.schema.json"
+      },
+      "ProjectEvent": {
+        "$ref": "../event-schemas/schemas/event.schema.json"
+      },
+      "ErrorResponse": {
+        "$ref": "./schemas/error-response.schema.json"
+      },
+      "MasterPlanResponse": {
+        "$ref": "./schemas/plan.schema.json"
+      },
+      "TaskDetailResponse": {
+        "$ref": "./schemas/task-detail.schema.json"
+      },
+      "FindingsListResponse": {
+        "$ref": "./schemas/findings-response.schema.json"
+      }
+    }
+  }
+}

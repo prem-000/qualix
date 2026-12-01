@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/agent-assigned.schema.json",
+  "title": "agent.assigned Payload",
+  "description": "Emitted when the Task Scheduler assigns a specialist agent to an eligible task.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent", "allowed_tools"],
+  "properties": {
+    "agent": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/AgentIdentifier"
+    },
+    "attempt_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "allowed_tools": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/ToolName"
+      }
+    },
+    "limits": {
+      "$ref": "../../../shared-types/schemas/agent-input.schema.json#/$defs/ExecutionLimits"
+    },
+    "rationale": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  }
+}

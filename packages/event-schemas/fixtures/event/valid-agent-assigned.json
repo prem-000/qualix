@@ -1,0 +1,18 @@
+{
+  "id": "evt_004",
+  "project_id": "proj-qag",
+  "sequence": 4,
+  "type": "agent.assigned",
+  "occurred_at": "2026-11-28T10:03:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "system", "name": "task-scheduler" },
+  "payload": {
+    "agent": "implementation",
+    "attempt_id": "att-001",
+    "allowed_tools": ["fs.read", "fs.write", "test.vitest"],
+    "limits": { "timeout_s": 300, "max_tool_calls": 25 },
+    "rationale": "Implementation task"
+  },
+  "schema_version": 1
+}

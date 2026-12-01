@@ -1,0 +1,18 @@
+{
+  "approval": {
+    "schema_version": 1,
+    "id": "apr-001",
+    "project_id": "proj-qag",
+    "subject_ref": "change:chg-001",
+    "action_type": "apply_patch",
+    "decision": "approve",
+    "actor": {
+      "kind": "user",
+      "name": "dev-alice"
+    },
+    "comment": null,
+    "created_at": "2026-11-28T10:15:00Z"
+  },
+  "idempotent_replay": false,
+  "resulting_task_status": "InProgress"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "fnd-001",
+  "project_id": "proj-qag",
+  "category": "testing",
+  "severity": "high",
+  "status": "open",
+  "message": "Finding missing evidence_id",
+  "file_refs": [{"path": "apps/api/main.py", "line": 10}],
+  "certainty": "agent_reported_unverified"
+}

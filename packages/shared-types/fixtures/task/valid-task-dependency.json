@@ -1,0 +1,4 @@
+{
+  "task_id": "TASK-002",
+  "depends_on_task_id": "TASK-001"
+}

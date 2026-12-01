@@ -1,0 +1,17 @@
+{
+  "id": "evt_006",
+  "project_id": "proj-qag",
+  "sequence": 6,
+  "type": "tool.started",
+  "occurred_at": "2026-11-28T10:05:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "tool", "name": "tool-registry" },
+  "payload": {
+    "tool_name": "test.vitest",
+    "call_id": "call-001",
+    "adapter": "cli",
+    "requires_approval": false
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qag-postgres
+    environment:
+      POSTGRES_USER: qag
+      POSTGRES_PASSWORD: qag
+      POSTGRES_DB: qag
+    ports:
+      - "5432:5432"
+    volumes:
+      - qag_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qag -d qag"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  qag_pgdata:

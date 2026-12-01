@@ -1,0 +1,7 @@
+{
+  "access_token": "eyJhbGciOiJIUzI1NiJ9.example-access-token",
+  "refresh_token": "rtok_0123456789abcdef",
+  "token_type": "Bearer",
+  "expires_in": 900,
+  "scope": ["projects:read", "projects:write"]
+}

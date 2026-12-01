@@ -1,0 +1,19 @@
+{
+  "id": "proj-qag",
+  "name": "Quality Assurance Guardian",
+  "repository_url": "https://github.com/example/qag",
+  "requirement_texts": [
+    {
+      "text": "Enforce evidence-based task completion.",
+      "source": "README.md"
+    }
+  ],
+  "settings": {
+    "require_patch_approval": true,
+    "require_command_approval": true,
+    "allow_network_in_sandbox": false,
+    "model_provider": "gemini",
+    "model_consent_granted": true,
+    "upload_diff_mode": "diff_summary"
+  }
+}

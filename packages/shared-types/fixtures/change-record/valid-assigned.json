@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "chg-001",
+  "project_id": "proj-qag",
+  "path": "apps/extension/src/project-sync/queue.ts",
+  "previous_path": null,
+  "change_type": "modified",
+  "task_id": "TASK-001",
+  "association_evidence": "task_scope",
+  "source": "workspace_monitor",
+  "diff_summary": "Added backoff persistence (+18/-4 lines, secrets redacted)",
+  "branch": "feat/sync-queue",
+  "commit_sha": "a1b2c3d4",
+  "conflict_detected": false,
+  "detected_at": "2026-11-28T10:08:00Z"
+}

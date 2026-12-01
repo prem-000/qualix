@@ -1,0 +1,18 @@
+{
+  "id": "evt_014",
+  "project_id": "proj-qag",
+  "sequence": 14,
+  "type": "verification.failed",
+  "occurred_at": "2026-11-28T10:13:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "agent", "name": "evidence_auditor" },
+  "payload": {
+    "auditor": "evidence_auditor",
+    "reason": "Missing offline retry persistence test",
+    "finding_ids": ["fnd-001"],
+    "evidence_refs": ["evidence:evd-002"],
+    "failed_criteria": ["Offline queue retries safely without duplicates"]
+  },
+  "schema_version": 1
+}

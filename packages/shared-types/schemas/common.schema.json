@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/common.schema.json",
+  "title": "QAG Shared Common Primitives",
+  "description": "Reusable identifiers, enums, actors, references, and value types shared across QAG schemas.",
+  "$defs": {
+    "SchemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Monotonic schema contract version for backward-compatible evolution."
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 / ISO-8601 UTC timestamp."
+    },
+    "EntityId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Stable, URL-safe entity identifier."
+    },
+    "TypedRef": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 512,
+      "pattern": "^(req|file|task|finding|evidence|artifact|decision|plan|attempt|change|approval):[^\\x00]+$",
+      "description": "Typed resource reference in '<kind>:<identifier>' format (e.g. 'req:REQ-012', 'artifact:run-482')."
+    },
+    "RelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*(^|[/\\\\])\\.\\.($|[/\\\\]))[^\\x00]+$",
+      "description": "Workspace-relative file path without parent directory traversal or absolute root prefixes."
+    },
+    "ScopeGlob": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?![A-Za-z]:)(?![/\\\\])(?!.*(^|[/\\\\])\\.\\.($|[/\\\\]))[^\\x00]+$",
+      "description": "Workspace-relative path or glob restricting agent or task scope."
+    },
+    "ToolName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "description": "Canonical Unified Tool Registry tool identifier (e.g. 'fs.read', 'test.pytest', 'scan.semgrep')."
+    },
+    "ActorKind": {
+      "type": "string",
+      "enum": ["agent", "system", "user", "tool", "extension"],
+      "description": "Category of actor that initiated an action or emitted an event."
+    },
+    "Actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ActorKind"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Human-readable or canonical actor name (e.g. 'implementation', 'verification-engine')."
+        },
+        "id": {
+          "$ref": "#/$defs/EntityId",
+          "description": "Optional stable actor identifier (such as user ID or service instance ID)."
+        }
+      }
+    },
+    "AgentIdentifier": {
+      "type": "string",
+      "enum": [
+        "change_intelligence",
+        "requirement_traceability",
+        "implementation",
+        "architecture",
+        "security",
+        "testing",
+        "runtime_behaviour",
+        "design_intelligence_supervisor",
+        "evidence_auditor",
+        "design_thinking",
+        "layout_composition",
+        "responsive_design",
+        "component_intelligence",
+        "typography_colour",
+        "accessibility",
+        "interaction_ux",
+        "visual_consistency",
+        "visual_regression",
+        "design_evidence_auditor"
+      ],
+      "description": "Canonical specialist agent identifier from the QAG Agent Roster and Design Intelligence Team."
+    },
+    "ProjectPhase": {
+      "type": "string",
+      "enum": [
+        "research_validation",
+        "extension_backend",
+        "decision_engine",
+        "agents_tools",
+        "website",
+        "live_visualization",
+        "end_to_end_validation"
+      ],
+      "description": "QAG roadmap phase identifier."
+    },
+    "TaskStatus": {
+      "type": "string",
+      "enum": [
+        "Planned",
+        "Ready",
+        "Assigned",
+        "InProgress",
+        "Verification",
+        "Verified",
+        "Rework",
+        "Blocked"
+      ],
+      "description": "Server-authoritative task lifecycle state."
+    },
+    "AttemptOutcome": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed_unverified",
+        "verified",
+        "failed",
+        "timed_out",
+        "cancelled",
+        "conflict_detected"
+      ],
+      "description": "Outcome of a task execution attempt."
+    },
+    "Priority": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"],
+      "description": "Relative scheduling priority."
+    },
+    "Severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low", "info"],
+      "description": "Normalized finding severity."
+    },
+    "FindingCategory": {
+      "type": "string",
+      "enum": [
+        "testing",
+        "security",
+        "accessibility",
+        "runtime",
+        "architecture",
+        "visual",
+        "design",
+        "performance",
+        "verification",
+        "conflict",
+        "compliance"
+      ],
+      "description": "Domain category for a finding."
+    },
+    "FindingStatus": {
+      "type": "string",
+      "enum": [
+        "open",
+        "confirmed",
+        "rework_requested",
+        "resolved",
+        "dismissed",
+        "false_positive"
+      ],
+      "description": "Workflow state of a finding."
+    },
+    "CertaintyLabel": {
+      "type": "string",
+      "enum": [
+        "verified_fact",
+        "agent_reported_unverified",
+        "inference",
+        "recommendation"
+      ],
+      "description": "Epistemic status of a claim, finding, or chat statement."
+    },
+    "FileChangeType": {
+      "type": "string",
+      "enum": ["added", "modified", "deleted", "renamed"],
+      "description": "Normalized workspace or agent file change kind."
+    },
+    "EvidenceType": {
+      "type": "string",
+      "enum": [
+        "test_run",
+        "lint_run",
+        "security_scan",
+        "accessibility_audit",
+        "browser_trace",
+        "screenshot",
+        "measurement",
+        "diff",
+        "log",
+        "command_output",
+        "static_analysis",
+        "audit_report"
+      ],
+      "description": "Category of verification or execution evidence."
+    },
+    "EvidenceResult": {
+      "type": "string",
+      "enum": ["pass", "fail", "warn", "error", "info"],
+      "description": "Outcome recorded by an evidence artifact."
+    },
+    "ApprovalDecision": {
+      "type": "string",
+      "enum": ["approve", "reject", "rework"],
+      "description": "Developer decision on a consequential action or proposed change."
+    },
+    "FileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based start line number."
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based inclusive end line number."
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based start column number."
+        },
+        "end_column": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based end column number."
+        },
+        "snippet": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional redacted code excerpt (must never contain secrets)."
+        }
+      }
+    }
+  }
+}

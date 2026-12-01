@@ -1,0 +1,10 @@
+{
+  "id": "aud-001",
+  "actor": {
+    "kind": "system",
+    "name": "tool-registry"
+  },
+  "action": "",
+  "target": "invalid",
+  "created_at": "not-a-timestamp"
+}

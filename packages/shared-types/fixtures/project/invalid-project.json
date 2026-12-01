@@ -1,0 +1,9 @@
+{
+  "id": "proj-qag",
+  "name": "",
+  "owner": "dev-alice",
+  "settings": {
+    "model_provider": "unsupported_provider"
+  },
+  "current_phase": "research_validation"
+}

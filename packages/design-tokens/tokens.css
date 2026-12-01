@@ -1,0 +1,27 @@
+:root {
+  --qag-bg: #0b1120;
+  --qag-surface: #111827;
+  --qag-surface-elevated: #1e293b;
+  --qag-border: #334155;
+  --qag-text-primary: #f8fafc;
+  --qag-text-secondary: #cbd5e1;
+  --qag-accent: #6366f1;
+  --qag-verified: #10b981;
+  --qag-warning: #f59e0b;
+  --qag-danger: #ef4444;
+  --qag-info: #38bdf8;
+  --qag-radius-sm: 6px;
+  --qag-radius-md: 10px;
+  --qag-radius-lg: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "batch_id": "batch-001",
+  "source": "workspace_monitor",
+  "branch": "feat/sync",
+  "commit_sha": "a1b2c3d4",
+  "detected_doc_paths": ["docs/README.md"],
+  "changes": [
+    {
+      "path": "apps/extension/src/project-sync/queue.ts",
+      "change_type": "modified",
+      "suggested_task_id": "TASK-001",
+      "association_evidence": "task_scope",
+      "diff_summary": "Added retry queue (+12 lines)",
+      "detected_at": "2026-11-28T10:08:00Z"
+    }
+  ]
+}

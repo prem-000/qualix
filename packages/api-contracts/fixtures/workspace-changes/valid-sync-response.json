@@ -1,0 +1,20 @@
+{
+  "batch_id": "batch-001",
+  "idempotent_replay": false,
+  "accepted_count": 1,
+  "records": [
+    {
+      "schema_version": 1,
+      "id": "chg-001",
+      "project_id": "proj-qag",
+      "path": "apps/extension/src/project-sync/queue.ts",
+      "change_type": "modified",
+      "task_id": "TASK-001",
+      "association_evidence": "task_scope",
+      "source": "workspace_monitor",
+      "conflict_detected": false,
+      "detected_at": "2026-11-28T10:08:00Z"
+    }
+  ],
+  "conflicts": []
+}

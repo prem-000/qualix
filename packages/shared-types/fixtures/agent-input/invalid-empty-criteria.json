@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "objective": "Implement idempotent workspace change batching",
+  "scope": ["apps/extension/**"],
+  "acceptance_criteria": [],
+  "context_refs": [],
+  "allowed_tools": ["fs.read"],
+  "permissions": {
+    "network": false,
+    "install_dependencies": false
+  },
+  "limits": {
+    "timeout_s": 300,
+    "max_tool_calls": 25
+  }
+}

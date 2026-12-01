@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/task-next-selected.schema.json",
+  "title": "task.next_selected Payload",
+  "description": "Emitted when the Next-Step Decision Engine selects the next eligible task after dependency and readiness checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["selected_task_id", "rationale"],
+  "properties": {
+    "selected_task_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "decision_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "eligible_task_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+      }
+    },
+    "priority": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/Priority"
+    },
+    "unblocks_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

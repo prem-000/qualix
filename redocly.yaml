@@ -1,0 +1,9 @@
+extends:
+  - recommended
+
+rules:
+  no-unused-components: warn
+  operation-4xx-response: warn
+  security-defined: warn
+  info-license: off
+  info-contact: off

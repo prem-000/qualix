@@ -1,0 +1,29 @@
+{
+  "name": "quality-assurance-guardian",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "apps/extension",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w packages/shared-types && npm run build -w packages/event-schemas && npm run build -w packages/api-contracts && npm run build -w apps/extension --if-present && npm run build -w apps/web --if-present",
+    "typecheck": "npm run build -w packages/shared-types && npm run build -w packages/event-schemas && npm run typecheck --workspaces --if-present",
+    "lint": "eslint \"packages/*/src/**/*.ts\" \"apps/extension/src/**/*.ts\" \"apps/web/src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.ts\" \"apps/extension/src/**/*.ts\" \"packages/*/package.json\" \"apps/extension/package.json\"",
+    "format": "prettier --write \"packages/*/src/**/*.ts\" \"apps/extension/src/**/*.ts\" \"packages/*/package.json\" \"apps/extension/package.json\"",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^9.16.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/agent-started.schema.json",
+  "title": "agent.started Payload",
+  "description": "Emitted when a specialist agent begins executing an assigned task attempt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent"],
+  "properties": {
+    "agent": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/AgentIdentifier"
+    },
+    "attempt_id": {
+      "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "objective": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/ScopeGlob"
+      }
+    }
+  }
+}

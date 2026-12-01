@@ -1,0 +1,11 @@
+{
+  "id": "TASK-001",
+  "project_id": "proj-qag",
+  "name": "Implement workspace sync",
+  "status": "Verified",
+  "priority": "high",
+  "owner": "implementation",
+  "scope": ["apps/extension/**"],
+  "acceptance_criteria": ["Sync works"],
+  "version": 2
+}

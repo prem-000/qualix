@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "answer_id": "ans-002",
+  "project_id": "proj-qag",
+  "answer": "TASK-001 is Verified.",
+  "segments": [
+    {
+      "text": "TASK-001 is Verified.",
+      "certainty": "verified_fact",
+      "record_refs": []
+    }
+  ],
+  "citations": [],
+  "grounded_at": "2026-11-28T11:05:00Z",
+  "data_stale": false,
+  "private_ide_chat_accessed": false
+}

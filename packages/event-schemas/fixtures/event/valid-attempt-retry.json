@@ -1,0 +1,18 @@
+{
+  "id": "evt_015",
+  "project_id": "proj-qag",
+  "sequence": 15,
+  "type": "attempt.retry",
+  "occurred_at": "2026-11-28T10:14:00Z",
+  "task_id": "TASK-001",
+  "attempt": 2,
+  "actor": { "kind": "system", "name": "task-scheduler" },
+  "payload": {
+    "previous_attempt": 1,
+    "new_attempt": 2,
+    "agent": "implementation",
+    "reason": "Rework after verification.failed",
+    "backoff_ms": 500
+  },
+  "schema_version": 1
+}

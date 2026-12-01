@@ -1,0 +1,4 @@
+{
+  "require_patch_approval": true,
+  "model_provider": "gemini"
+}

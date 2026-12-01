@@ -1,0 +1,17 @@
+{
+  "id": "evt_011",
+  "project_id": "proj-qag",
+  "sequence": 11,
+  "type": "agent.handoff",
+  "occurred_at": "2026-11-28T10:10:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "agent", "name": "implementation" },
+  "payload": {
+    "from_agent": "implementation",
+    "to_agent": "testing",
+    "reason": "Run integration verification suite",
+    "context_refs": ["file:apps/extension/src/project-sync/queue.ts"]
+  },
+  "schema_version": 1
+}

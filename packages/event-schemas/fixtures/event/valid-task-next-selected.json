@@ -1,0 +1,19 @@
+{
+  "id": "evt_003",
+  "project_id": "proj-qag",
+  "sequence": 3,
+  "type": "task.next_selected",
+  "occurred_at": "2026-11-28T10:02:00Z",
+  "task_id": "TASK-001",
+  "attempt": null,
+  "actor": { "kind": "system", "name": "decision-engine" },
+  "payload": {
+    "selected_task_id": "TASK-001",
+    "rationale": "Highest priority ready task",
+    "decision_id": "dec-001",
+    "eligible_task_ids": ["TASK-001"],
+    "priority": "high",
+    "unblocks_count": 1
+  },
+  "schema_version": 1
+}

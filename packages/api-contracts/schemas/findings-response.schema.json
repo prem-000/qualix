@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/findings-response.schema.json",
+  "title": "QAG Findings List Response",
+  "description": "Paginated quality, security, accessibility, runtime, architecture, and visual findings for GET /projects/{id}/findings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_id", "findings", "total", "next_cursor"],
+  "properties": {
+    "schema_version": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/SchemaVersion"
+    },
+    "project_id": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/finding.schema.json"
+      }
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_cursor": {
+      "type": ["string", "null"],
+      "default": null
+    }
+  }
+}

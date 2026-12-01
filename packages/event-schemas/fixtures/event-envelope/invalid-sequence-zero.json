@@ -1,0 +1,15 @@
+{
+  "id": "evt_001",
+  "project_id": "proj-qag",
+  "sequence": 0,
+  "type": "agent.started",
+  "occurred_at": "2026-11-28T10:05:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": {
+    "kind": "agent",
+    "name": "implementation"
+  },
+  "payload": {},
+  "schema_version": 1
+}

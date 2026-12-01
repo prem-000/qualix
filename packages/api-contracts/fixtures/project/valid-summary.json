@@ -1,0 +1,34 @@
+{
+  "project": {
+    "schema_version": 1,
+    "id": "proj-qag",
+    "name": "Quality Assurance Guardian",
+    "owner": "dev-alice",
+    "repository_url": null,
+    "settings": {
+      "require_patch_approval": true,
+      "require_command_approval": true,
+      "allow_network_in_sandbox": false,
+      "model_provider": "gemini",
+      "model_consent_granted": true,
+      "upload_diff_mode": "diff_summary"
+    },
+    "current_phase": "research_validation",
+    "plan_version": 1,
+    "plan_status": "active"
+  },
+  "task_counts": {
+    "Planned": 2,
+    "Ready": 1,
+    "Assigned": 0,
+    "InProgress": 0,
+    "Verification": 0,
+    "Verified": 0,
+    "Rework": 0,
+    "Blocked": 0
+  },
+  "open_findings_count": 0,
+  "pending_approvals_count": 0,
+  "last_sequence": 1,
+  "last_sync_at": "2026-11-28T10:00:00Z"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "proj-qag",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "attempt_id": "att-001",
+  "agent": "testing",
+  "status": "timed_out",
+  "summary": "Sandbox execution timed out; partial log preserved.",
+  "changes": [],
+  "findings": [],
+  "evidence": [
+    {
+      "type": "log",
+      "ref": "artifact:partial-log-001",
+      "result": "error",
+      "tool": "pytest"
+    }
+  ],
+  "claims": [],
+  "error": {
+    "code": "execution_timeout",
+    "message": "Exceeded 300s wall-clock limit",
+    "retryable": true
+  },
+  "metrics": {
+    "tool_calls_used": 3,
+    "duration_ms": 300000
+  }
+}

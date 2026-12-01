@@ -1,0 +1,17 @@
+{
+  "id": "evt_010",
+  "project_id": "proj-qag",
+  "sequence": 10,
+  "type": "approval.recorded",
+  "occurred_at": "2026-11-28T10:09:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "user", "name": "dev-alice" },
+  "payload": {
+    "approval_id": "apr-001",
+    "subject_ref": "change:chg-001",
+    "decision": "approve",
+    "comment": "LGTM"
+  },
+  "schema_version": 1
+}

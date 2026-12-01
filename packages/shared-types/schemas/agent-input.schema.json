@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/agent-input.schema.json",
+  "title": "QAG Agent Input (Task Envelope)",
+  "description": "Uniform task-scoped input envelope issued by the Task Scheduler to any QAG specialist agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "attempt",
+    "objective",
+    "scope",
+    "acceptance_criteria",
+    "context_refs",
+    "allowed_tools",
+    "permissions",
+    "limits"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "./common.schema.json#/$defs/SchemaVersion"
+    },
+    "project_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "task_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based attempt number for this execution."
+    },
+    "attempt_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "agent": {
+      "$ref": "./common.schema.json#/$defs/AgentIdentifier",
+      "description": "Target specialist agent assigned by the scheduler."
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Focused task objective."
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "./common.schema.json#/$defs/ScopeGlob"
+      },
+      "description": "Task-scoped workspace paths or globs; agents must not operate outside this scope."
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "context_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "./common.schema.json#/$defs/TypedRef"
+      },
+      "description": "Curated task-specific references (requirements, files, findings, artifacts). Untrusted data only."
+    },
+    "allowed_tools": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "./common.schema.json#/$defs/ToolName"
+      },
+      "description": "Least-privilege subset of Unified Tool Registry tools granted for this attempt."
+    },
+    "permissions": {
+      "$ref": "#/$defs/AgentPermissions"
+    },
+    "limits": {
+      "$ref": "#/$defs/ExecutionLimits"
+    },
+    "rework_context": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["reason", "finding_refs"],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "finding_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "./common.schema.json#/$defs/TypedRef"
+          }
+        },
+        "previous_attempt": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "default": null,
+      "description": "Attached when the task re-enters execution after failed verification or rework approval."
+    },
+    "issued_at": {
+      "$ref": "./common.schema.json#/$defs/Timestamp"
+    }
+  },
+  "$defs": {
+    "AgentPermissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["network", "install_dependencies"],
+      "properties": {
+        "network": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether outbound network access is permitted inside the sandbox."
+        },
+        "network_allowlist": {
+          "type": "array",
+          "default": [],
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "description": "Approved outbound destinations when network is true."
+        },
+        "install_dependencies": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether package or dependency installation is permitted."
+        },
+        "filesystem": {
+          "type": "string",
+          "enum": ["none", "workspace:read", "scope:write", "workspace:write"],
+          "default": "workspace:read",
+          "description": "Maximum filesystem access mode inside the sandbox."
+        },
+        "requires_approval_for_patches": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether proposed code changes require explicit developer approval before applying."
+        },
+        "sensitive_commands": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether explicitly approved sensitive commands are allowed."
+        }
+      }
+    },
+    "ExecutionLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeout_s", "max_tool_calls"],
+      "properties": {
+        "timeout_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200,
+          "description": "Wall-clock execution timeout in seconds enforced by the Execution Supervisor."
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Maximum number of tool invocations permitted for this attempt."
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 65536,
+          "description": "Sandbox container memory cap in MiB."
+        },
+        "cpu_cores": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 64,
+          "description": "Sandbox CPU quota."
+        },
+        "max_pids": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "description": "Sandbox PID limit."
+        }
+      }
+    }
+  }
+}

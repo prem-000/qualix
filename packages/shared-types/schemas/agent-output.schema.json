@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/shared-types/schemas/agent-output.schema.json",
+  "title": "QAG Agent Output (Normalized Result)",
+  "description": "Uniform output contract returned by specialist agents. Agents report 'completed_unverified' or terminal failure states, never 'verified'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "attempt",
+    "status",
+    "summary",
+    "changes",
+    "findings",
+    "evidence",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "./common.schema.json#/$defs/SchemaVersion"
+    },
+    "project_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "task_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "attempt_id": {
+      "$ref": "./common.schema.json#/$defs/EntityId"
+    },
+    "agent": {
+      "$ref": "./common.schema.json#/$defs/AgentIdentifier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed_unverified",
+        "failed",
+        "timed_out",
+        "blocked",
+        "cancelled",
+        "conflict_detected"
+      ],
+      "description": "Agent-reported outcome. Agents MUST NOT return 'verified'; only the Verification Engine can mark a task Verified."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000,
+      "description": "Concise summary of actions taken and observed results."
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReportedChange"
+      },
+      "description": "Files touched or proposed for modification during this attempt."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "./normalized-finding.schema.json"
+      },
+      "description": "Normalized findings discovered by the agent or its tools."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EvidenceAttachment"
+      },
+      "description": "Execution artifacts collected during the attempt for the Verification Engine."
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "description": "Unverified assertions by the agent; treated as agent_reported_unverified until audited."
+    },
+    "handoff_requests": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/HandoffRequest"
+      },
+      "description": "Optional recommendations for the scheduler to hand off follow-on work to another specialist agent."
+    },
+    "error": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/AgentError" }
+      ],
+      "default": null
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool_calls_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "completed_at": {
+      "$ref": "./common.schema.json#/$defs/Timestamp"
+    }
+  },
+  "$defs": {
+    "ReportedChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type"],
+      "properties": {
+        "path": {
+          "$ref": "./common.schema.json#/$defs/RelativePath"
+        },
+        "type": {
+          "$ref": "./common.schema.json#/$defs/FileChangeType"
+        },
+        "previous_path": {
+          "$ref": "./common.schema.json#/$defs/RelativePath"
+        },
+        "patch_ref": {
+          "$ref": "./common.schema.json#/$defs/TypedRef"
+        },
+        "requires_approval": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "EvidenceAttachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ref", "result"],
+      "properties": {
+        "type": {
+          "$ref": "./common.schema.json#/$defs/EvidenceType"
+        },
+        "ref": {
+          "$ref": "./common.schema.json#/$defs/TypedRef"
+        },
+        "result": {
+          "$ref": "./common.schema.json#/$defs/EvidenceResult"
+        },
+        "tool": {
+          "$ref": "./common.schema.json#/$defs/ToolName"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "HandoffRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_agent", "reason"],
+      "properties": {
+        "target_agent": {
+          "$ref": "./common.schema.json#/$defs/AgentIdentifier"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "context_refs": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "./common.schema.json#/$defs/TypedRef"
+          }
+        }
+      }
+    },
+    "AgentError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

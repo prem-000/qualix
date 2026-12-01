@@ -1,0 +1,8 @@
+{
+  "name": "@qag/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "./tokens.json",
+  "files": ["tokens.css", "tokens.json"]
+}

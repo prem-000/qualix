@@ -1,0 +1,5 @@
+{
+  "subject_ref": "not-a-typed-ref",
+  "action_type": "apply_patch",
+  "decision": "approve"
+}

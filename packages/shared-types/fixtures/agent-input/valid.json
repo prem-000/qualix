@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "proj-qag",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "attempt_id": "att-001",
+  "agent": "implementation",
+  "objective": "Implement idempotent workspace change batching",
+  "scope": ["apps/extension/src/project-sync/**"],
+  "acceptance_criteria": ["Offline queue persists unacknowledged batches"],
+  "context_refs": ["req:REQ-001", "file:apps/extension/src/project-sync/queue.ts"],
+  "allowed_tools": ["fs.read", "fs.write", "test.vitest"],
+  "permissions": {
+    "network": false,
+    "network_allowlist": [],
+    "install_dependencies": false,
+    "filesystem": "scope:write",
+    "requires_approval_for_patches": true,
+    "sensitive_commands": false
+  },
+  "limits": {
+    "timeout_s": 300,
+    "max_tool_calls": 25,
+    "memory_mb": 512,
+    "cpu_cores": 1.0,
+    "max_pids": 64
+  },
+  "rework_context": null,
+  "issued_at": "2026-11-28T10:05:00Z"
+}

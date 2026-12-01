@@ -1,0 +1,5 @@
+{
+  "agent": "implementation",
+  "status": "verified",
+  "summary": "Forbidden verified status in agent.finished payload"
+}

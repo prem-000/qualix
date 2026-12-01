@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/verification-started.schema.json",
+  "title": "verification.started Payload",
+  "description": "Emitted when the Verification Engine / Evidence Auditor begins checking acceptance criteria.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["criteria_count"],
+  "properties": {
+    "auditor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "default": "verification-engine"
+    },
+    "criteria_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+      }
+    }
+  }
+}

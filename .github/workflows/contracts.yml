@@ -1,0 +1,71 @@
+name: Contract Validation & Fixtures
+
+on:
+  push:
+    paths:
+      - "packages/**"
+      - "scripts/contracts/**"
+      - "scripts/codegen/**"
+      - "tests/contracts/**"
+      - "pyproject.toml"
+      - "package.json"
+      - "redocly.yaml"
+      - ".github/workflows/contracts.yml"
+  pull_request:
+    paths:
+      - "packages/**"
+      - "scripts/contracts/**"
+      - "scripts/codegen/**"
+      - "tests/contracts/**"
+      - "pyproject.toml"
+      - "package.json"
+      - "redocly.yaml"
+      - ".github/workflows/contracts.yml"
+
+jobs:
+  validate-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Python tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[contracts]"
+
+      - name: Install Node tooling
+        run: npm ci
+
+      - name: Meta-validate Draft 2020-12 schemas, $refs, strict lint, and OpenAPI 3.1
+        run: python scripts/contracts/validate_schemas.py
+
+      - name: Cross-validate schemas with Ajv strict mode
+        run: npm run validate:contracts
+
+      - name: Lint OpenAPI spec with Redocly
+        run: npm run lint:openapi
+
+      - name: Run schema fixture & negative invariant tests
+        run: pytest -v tests/contracts
+
+      - name: Run codegen build check (Pydantic v2 + TypeScript + OpenAPI client)
+        run: |
+          python scripts/codegen.py --check
+          npm run build -w packages/shared-types
+          npm run build -w packages/event-schemas
+          npm run build -w packages/api-contracts
+
+      - name: Check contract version-bump guard (P1-06)
+        run: python scripts/contracts/check_version_guard.py

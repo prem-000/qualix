@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/endpoints.schema.json",
+  "title": "QAG Extended MVP API Contracts",
+  "description": "Request and response schemas for G-02 MVP endpoints (project listing, planning, tasks, approvals, artifacts, events, changes, settings, and token revocation).",
+  "$defs": {
+    "RevokeTokenRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token"],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 2048,
+          "writeOnly": true
+        },
+        "token_type_hint": {
+          "type": "string",
+          "enum": ["access_token", "refresh_token"],
+          "default": "refresh_token"
+        }
+      }
+    },
+    "RevokeTokenResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revoked"],
+      "properties": {
+        "revoked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ProjectListResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projects", "total"],
+      "properties": {
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Project"
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "PlanActionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["generate", "submit"]
+        },
+        "tasks": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "../../shared-types/schemas/task.schema.json"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "../../shared-types/schemas/task.schema.json#/$defs/TaskDependency"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "TaskListResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "tasks", "total"],
+      "properties": {
+        "project_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "../../shared-types/schemas/task.schema.json"
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "PendingApprovalItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approval_id", "action_type", "subject_ref", "summary", "requested_at"],
+      "properties": {
+        "approval_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "action_type": {
+          "type": "string",
+          "enum": [
+            "apply_patch",
+            "run_command",
+            "install_dependencies",
+            "network_access",
+            "plan_approval",
+            "plan_rework",
+            "model_consent_granted",
+            "other"
+          ]
+        },
+        "subject_ref": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+        },
+        "task_id": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "default": null
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "diff_ref": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "../../shared-types/schemas/common.schema.json#/$defs/TypedRef"
+          }
+        },
+        "requested_at": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "ApprovalListResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "pending", "recorded"],
+      "properties": {
+        "project_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PendingApprovalItem"
+          }
+        },
+        "recorded": {
+          "type": "array",
+          "items": {
+            "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Approval"
+          }
+        }
+      }
+    },
+    "ArtifactDetailResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "project_id", "content_type", "checksum_sha256", "content"],
+      "properties": {
+        "artifact_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "project_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "content_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "checksum_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "created_at": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/Timestamp"
+        }
+      }
+    },
+    "EventListResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "events", "next_sequence"],
+      "properties": {
+        "project_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "../../event-schemas/schemas/event.schema.json"
+          }
+        },
+        "next_sequence": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "default": null
+        }
+      }
+    },
+    "ChangeListResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "changes", "total"],
+      "properties": {
+        "project_id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "../../shared-types/schemas/change-record.schema.json"
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "UpdateSettingsRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "require_patch_approval": {
+          "type": "boolean"
+        },
+        "require_command_approval": {
+          "type": "boolean"
+        },
+        "allow_network_in_sandbox": {
+          "type": "boolean"
+        },
+        "model_provider": {
+          "type": "string",
+          "enum": ["gemini", "claude", "openai", "local"]
+        },
+        "model_consent_granted": {
+          "type": "boolean"
+        },
+        "upload_diff_mode": {
+          "type": "string",
+          "enum": ["metadata_only", "diff_summary", "approved_content"]
+        }
+      }
+    }
+  }
+}

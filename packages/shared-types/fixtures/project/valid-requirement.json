@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "REQ-001",
+  "project_id": "proj-qag",
+  "text": "Synchronize workspace changes idempotently from VS Code.",
+  "source": "docs/EXTENSION.md",
+  "status": "planned"
+}

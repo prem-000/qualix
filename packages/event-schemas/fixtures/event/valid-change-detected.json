@@ -1,0 +1,26 @@
+{
+  "id": "evt_008",
+  "project_id": "proj-qag",
+  "sequence": 8,
+  "type": "change.detected",
+  "occurred_at": "2026-11-28T10:07:00Z",
+  "task_id": "TASK-001",
+  "attempt": null,
+  "actor": { "kind": "extension", "name": "project-sync" },
+  "payload": {
+    "source": "workspace_monitor",
+    "batch_id": "batch-001",
+    "branch": "feat/sync",
+    "changes": [
+      {
+        "change_id": "chg-001",
+        "path": "apps/extension/src/project-sync/queue.ts",
+        "change_type": "modified",
+        "task_id": "TASK-001",
+        "association_evidence": "task_scope",
+        "conflict_detected": false
+      }
+    ]
+  },
+  "schema_version": 1
+}

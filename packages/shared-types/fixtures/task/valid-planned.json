@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "TASK-001",
+  "project_id": "proj-qag",
+  "name": "Implement workspace sync",
+  "description": "Synchronize IDE file changes idempotently.",
+  "phase": "extension_backend",
+  "status": "Planned",
+  "priority": "high",
+  "owner": "implementation",
+  "scope": ["apps/extension/src/project-sync/**"],
+  "acceptance_criteria": [
+    "Batches include batch_id and Idempotency-Key",
+    "Offline queue retries safely without duplicates"
+  ],
+  "depends_on": [],
+  "requirement_refs": ["REQ-001"],
+  "current_attempt": null,
+  "rework_count": 0,
+  "rework_reason": null,
+  "blocked_reason": null,
+  "evidence_refs": [],
+  "version": 1,
+  "created_at": "2026-11-28T10:00:00Z",
+  "updated_at": "2026-11-28T10:00:00Z",
+  "archived_at": null
+}

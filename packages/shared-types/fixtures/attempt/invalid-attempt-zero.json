@@ -1,0 +1,8 @@
+{
+  "id": "att-001",
+  "task_id": "TASK-001",
+  "attempt": 0,
+  "agent": "implementation",
+  "started_at": "2026-11-28T10:05:00Z",
+  "outcome": "failed"
+}

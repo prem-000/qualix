@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/event-schemas/schemas/payloads/evidence-submitted.schema.json",
+  "title": "Evidence Submitted Payload",
+  "description": "Evidence and its artifact reference reported by an agent attempt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence_id", "artifact_ref", "type", "result"],
+  "properties": {
+    "evidence_id": { "$ref": "../../../shared-types/schemas/common.schema.json#/$defs/EntityId" },
+    "artifact_ref": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "minLength": 1 },
+    "result": { "type": "string", "minLength": 1 },
+    "tool": { "type": ["string", "null"] }
+  }
+}

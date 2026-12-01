@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "dec-001",
+  "project_id": "proj-qag",
+  "kind": "next_task_selected",
+  "rationale": "TASK-001 has no unmet dependencies and highest priority.",
+  "task_id": "TASK-001",
+  "evidence_refs": ["plan:v1"],
+  "created_at": "2026-11-28T10:02:00Z"
+}

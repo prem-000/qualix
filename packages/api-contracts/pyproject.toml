@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qag-api-contracts"
+version = "1.0.0"
+description = "Generated Pydantic v2 API models from QAG OpenAPI 3.1.0 & api-contracts schemas"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = ["pydantic[email]>=2.10", "qag-shared-types", "qag-event-schemas"]
+
+[tool.setuptools.packages.find]
+where = ["python"]

@@ -1,0 +1,11 @@
+{
+  "project": {
+    "id": "proj-qag",
+    "name": "QAG",
+    "owner": "dev-alice",
+    "settings": {},
+    "current_phase": "research_validation"
+  },
+  "open_findings_count": -1,
+  "last_sequence": 0
+}

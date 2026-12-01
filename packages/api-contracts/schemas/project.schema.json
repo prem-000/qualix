@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/project.schema.json",
+  "title": "QAG Project API Contracts",
+  "description": "Request and response schemas for project registration and summary retrieval.",
+  "$defs": {
+    "RegisterProjectRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "id": {
+          "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId",
+          "description": "Optional client-suggested slug ID; server assigns or validates uniqueness."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "repository_url": {
+          "type": ["string", "null"],
+          "maxLength": 512,
+          "default": null
+        },
+        "requirement_texts": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "source"],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            }
+          }
+        },
+        "settings": {
+          "$ref": "../../shared-types/schemas/project.schema.json#/$defs/ProjectSettings"
+        }
+      }
+    },
+    "TaskCountsByStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Planned",
+        "Ready",
+        "Assigned",
+        "InProgress",
+        "Verification",
+        "Verified",
+        "Rework",
+        "Blocked"
+      ],
+      "properties": {
+        "Planned": { "type": "integer", "minimum": 0 },
+        "Ready": { "type": "integer", "minimum": 0 },
+        "Assigned": { "type": "integer", "minimum": 0 },
+        "InProgress": { "type": "integer", "minimum": 0 },
+        "Verification": { "type": "integer", "minimum": 0 },
+        "Verified": { "type": "integer", "minimum": 0 },
+        "Rework": { "type": "integer", "minimum": 0 },
+        "Blocked": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ProjectSummaryResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "task_counts", "open_findings_count", "last_sequence"],
+      "properties": {
+        "project": {
+          "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Project"
+        },
+        "task_counts": {
+          "$ref": "#/$defs/TaskCountsByStatus"
+        },
+        "open_findings_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending_approvals_count": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "last_sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Latest emitted event sequence number for stream synchronization."
+        },
+        "last_sync_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "default": null
+        }
+      }
+    }
+  }
+}

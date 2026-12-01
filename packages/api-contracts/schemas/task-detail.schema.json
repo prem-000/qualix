@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.qag.dev/packages/api-contracts/schemas/task-detail.schema.json",
+  "title": "QAG Task Detail Response",
+  "description": "Task detail payload returned by GET /projects/{id}/tasks/{task_id}, including attempts, evidence, findings, and approvals.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task",
+    "dependencies",
+    "dependents",
+    "attempts",
+    "evidence",
+    "findings",
+    "linked_changes",
+    "approvals"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "../../shared-types/schemas/common.schema.json#/$defs/SchemaVersion"
+    },
+    "task": {
+      "$ref": "../../shared-types/schemas/task.schema.json"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+      },
+      "description": "Prerequisite task IDs that must be Verified first."
+    },
+    "dependents": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/common.schema.json#/$defs/EntityId"
+      },
+      "description": "Downstream task IDs blocked by this task."
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/attempt.schema.json"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/evidence.schema.json"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/finding.schema.json"
+      }
+    },
+    "linked_changes": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/change-record.schema.json"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Approval"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "../../shared-types/schemas/project.schema.json#/$defs/Decision"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "evt_bad_tool_task",
+  "project_id": "proj-qag",
+  "sequence": 4,
+  "type": "tool.started",
+  "occurred_at": "2026-11-28T10:06:00Z",
+  "task_id": null,
+  "attempt": 1,
+  "actor": {
+    "kind": "tool",
+    "name": "tool-registry"
+  },
+  "payload": {
+    "tool_name": "test.pytest",
+    "call_id": "call-001"
+  },
+  "schema_version": 1
+}

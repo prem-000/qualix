@@ -1,0 +1,17 @@
+{
+  "id": "evt_005",
+  "project_id": "proj-qag",
+  "sequence": 5,
+  "type": "agent.started",
+  "occurred_at": "2026-11-28T10:04:00Z",
+  "task_id": "TASK-001",
+  "attempt": 1,
+  "actor": { "kind": "agent", "name": "implementation" },
+  "payload": {
+    "agent": "implementation",
+    "attempt_id": "att-001",
+    "objective": "Implement sync queue",
+    "scope": ["apps/extension/src/project-sync/**"]
+  },
+  "schema_version": 1
+}
